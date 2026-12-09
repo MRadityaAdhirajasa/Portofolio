@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="800" height="400" fill="#f8fafc"/>
+  <text x="36" y="38" font-size="17" font-weight="700" fill="#0f172a">Core Dashboard Views</text>
+  <text x="36" y="58" font-size="12" fill="#475569">Two focused views keep daily opportunity discovery separate from active application follow-ups</text>
+
+  <!-- Left panel: Daily Scan -->
+  <rect x="36" y="84" width="352" height="284" rx="14" fill="#ffffff" stroke="#c7d7fe" stroke-width="2"/>
+  <rect x="36" y="84" width="352" height="40" rx="14" fill="#1d4ed8"/>
+  <rect x="36" y="108" width="352" height="16" fill="#1d4ed8"/>
+  <text x="56" y="109" font-size="13" font-weight="700" fill="#ffffff">Daily Job Scan View</text>
+  <text x="368" y="109" font-size="10.5" fill="#dbeafe" text-anchor="end">Triage &amp; Filter</text>
+
+  <!-- Filter chips -->
+  <g font-size="10.5" font-weight="600">
+    <rect x="56" y="140" width="62" height="22" rx="11" fill="#eff4ff" stroke="#c7d7fe"/>
+    <text x="87" y="155" fill="#1d4ed8" text-anchor="middle">Date</text>
+    <rect x="126" y="140" width="62" height="22" rx="11" fill="#eff4ff" stroke="#c7d7fe"/>
+    <text x="157" y="155" fill="#1d4ed8" text-anchor="middle">Tier</text>
+    <rect x="196" y="140" width="68" height="22" rx="11" fill="#eff4ff" stroke="#c7d7fe"/>
+    <text x="230" y="155" fill="#1d4ed8" text-anchor="middle">Portal</text>
+    <rect x="272" y="140" width="96" height="22" rx="11" fill="#eff4ff" stroke="#c7d7fe"/>
+    <text x="320" y="155" fill="#1d4ed8" text-anchor="middle">CV Version</text>
+  </g>
+
+  <!-- Job cards inside left -->
+  <rect x="56" y="176" width="312" height="52" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="72" y="198" font-size="12" font-weight="700" fill="#0f172a">Data Engineer — Tech Co</text>
+  <text x="72" y="216" font-size="10.5" fill="#64748b">LinkedIn &middot; DE CV &middot; High Fit</text>
+  <rect x="296" y="190" width="58" height="24" rx="12" fill="#ccfbf1"/>
+  <text x="325" y="206" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">Tier 1</text>
+
+  <rect x="56" y="238" width="312" height="52" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="72" y="260" font-size="12" font-weight="700" fill="#0f172a">Analytics Engineer — FinTech</text>
+  <text x="72" y="278" font-size="10.5" fill="#64748b">JobStreet &middot; AE CV &middot; Quick Action</text>
+  <rect x="296" y="252" width="58" height="24" rx="12" fill="#dbeafe"/>
+  <text x="325" y="268" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">Tier 2</text>
+
+  <rect x="56" y="300" width="312" height="52" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="72" y="322" font-size="12" font-weight="700" fill="#0f172a">AI / Data Scientist — Startup</text>
+  <text x="72" y="340" font-size="10.5" fill="#64748b">Kalibrr &middot; DS CV &middot; Scored</text>
+  <rect x="296" y="314" width="58" height="24" rx="12" fill="#fef3c7"/>
+  <text x="325" y="330" font-size="10.5" font-weight="700" fill="#92400e" text-anchor="middle">Review</text>
+
+  <!-- Right panel: Application Tracker -->
+  <rect x="412" y="84" width="352" height="284" rx="14" fill="#ffffff" stroke="#c7d7fe" stroke-width="2"/>
+  <rect x="412" y="84" width="352" height="40" rx="14" fill="#1e3a8a"/>
+  <rect x="412" y="108" width="352" height="16" fill="#1e3a8a"/>
+  <text x="432" y="109" font-size="13" font-weight="700" fill="#ffffff">Application Pipeline View</text>
+  <text x="744" y="109" font-size="10.5" fill="#c7d7fe" text-anchor="end">Follow-up &amp; Age</text>
+
+  <rect x="432" y="142" width="312" height="64" rx="10" fill="#eff4ff" stroke="#c7d7fe"/>
+  <text x="448" y="164" font-size="12" font-weight="700" fill="#0f172a">Source Portal &#8594; Apply Channel</text>
+  <text x="448" y="182" font-size="10.5" fill="#475569">Tracks where each role was found vs. where it was</text>
+  <text x="448" y="196" font-size="10.5" fill="#475569">submitted (portal, company site, or direct email)</text>
+
+  <rect x="432" y="218" width="312" height="64" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <text x="448" y="240" font-size="12" font-weight="700" fill="#0f172a">CV Version &amp; Application Age</text>
+  <text x="448" y="258" font-size="10.5" fill="#475569">Records which tailored CV was sent and highlights</text>
+  <text x="448" y="272" font-size="10.5" fill="#475569">how many days have elapsed since applying</text>
+
+  <rect x="432" y="294" width="312" height="58" rx="10" fill="#ecfdf5" stroke="#a7f3d0"/>
+  <text x="448" y="316" font-size="12" font-weight="700" fill="#0f766e">Status Timeline &amp; Quick Updates</text>
+  <text x="448" y="334" font-size="10.5" fill="#0f766e">Logs every stage transition from Applied to Offer</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="800" height="340" fill="#f8fafc"/>
+  <text x="36" y="38" font-size="17" font-weight="700" fill="#0f172a">Connected Store Database (MySQL)</text>
+  <text x="36" y="58" font-size="12" fill="#475569">Four core relational tables keep customer accounts, catalog items, orders, and payments synchronized</text>
+
+  <!-- Connector lines from central Orders table -->
+  <g stroke="#93b4fd" stroke-width="2.2" stroke-dasharray="5 4" fill="none">
+    <path d="M236,174 L298,174"/>
+    <path d="M502,144 L564,126"/>
+    <path d="M502,204 L564,222"/>
+  </g>
+
+  <!-- Customers (left) -->
+  <rect x="36" y="118" width="200" height="112" rx="12" fill="#ffffff" stroke="#c7d7fe" stroke-width="2"/>
+  <rect x="36" y="118" width="200" height="34" rx="12" fill="#eff4ff"/>
+  <rect x="36" y="138" width="200" height="14" fill="#eff4ff"/>
+  <text x="52" y="140" font-size="12.5" font-weight="700" fill="#1e3a8a">Customers</text>
+  <text x="52" y="174" font-size="11" fill="#475569">Buyer accounts, login details,</text>
+  <text x="52" y="190" font-size="11" fill="#475569">addresses &amp; contact info</text>
+  <text x="52" y="214" font-size="10.5" font-weight="600" fill="#1d4ed8">pelanggan</text>
+
+  <!-- Orders (center hub) -->
+  <rect x="298" y="112" width="204" height="124" rx="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="2.4"/>
+  <rect x="298" y="112" width="204" height="36" rx="12" fill="#1d4ed8"/>
+  <rect x="298" y="134" width="204" height="14" fill="#1d4ed8"/>
+  <text x="314" y="135" font-size="13" font-weight="700" fill="#ffffff">Orders (Hub)</text>
+  <text x="314" y="170" font-size="11.5" fill="#475569">Connects each buyer to</text>
+  <text x="314" y="187" font-size="11.5" fill="#475569">chosen attire, payment &amp;</text>
+  <text x="314" y="204" font-size="11.5" fill="#475569">live delivery status</text>
+  <text x="314" y="224" font-size="10.5" font-weight="600" fill="#1d4ed8">pesanan</text>
+
+  <!-- Products (top-right) -->
+  <rect x="564" y="84" width="200" height="84" rx="12" fill="#ffffff" stroke="#c7d7fe" stroke-width="2"/>
+  <rect x="564" y="84" width="200" height="30" rx="12" fill="#eff4ff"/>
+  <rect x="564" y="102" width="200" height="12" fill="#eff4ff"/>
+  <text x="580" y="104" font-size="12.5" font-weight="700" fill="#1e3a8a">Products</text>
+  <text x="580" y="136" font-size="11" fill="#475569">Traditional attire, price &amp; stock</text>
+  <text x="580" y="156" font-size="10.5" font-weight="600" fill="#1d4ed8">produk</text>
+
+  <!-- Payments (bottom-right) -->
+  <rect x="564" y="182" width="200" height="84" rx="12" fill="#ffffff" stroke="#14b8a6" stroke-width="2"/>
+  <rect x="564" y="182" width="200" height="30" rx="12" fill="#ecfdf5"/>
+  <rect x="564" y="200" width="200" height="12" fill="#ecfdf5"/>
+  <text x="580" y="202" font-size="12.5" font-weight="700" fill="#0f766e">Payments</text>
+  <text x="580" y="234" font-size="11" fill="#475569">Checkout &amp; payment status</text>
+  <text x="580" y="254" font-size="10.5" font-weight="600" fill="#0f766e">pembayaran</text>
+
+  <rect x="36" y="282" width="728" height="38" rx="10" fill="#eff4ff" stroke="#c7d7fe"/>
+  <text x="400" y="305" font-size="11.5" fill="#1e3a8a" text-anchor="middle">All three role portals read and update the same MySQL database so order &amp; delivery statuses stay synchronized</text>
+</svg>

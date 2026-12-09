@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="800" height="350" fill="#f8fafc"/>
+  <text x="36" y="38" font-size="17" font-weight="700" fill="#0f172a">CodeIgniter 4 MVC &amp; Storefront Structure</text>
+  <text x="36" y="58" font-size="12" fill="#475569">Separates routing and reusable page layouts from the responsive cafe interface sections</text>
+
+  <!-- Left: MVC Foundation -->
+  <rect x="36" y="88" width="240" height="224" rx="14" fill="#ffffff" stroke="#1d4ed8" stroke-width="2"/>
+  <rect x="36" y="88" width="240" height="40" rx="14" fill="#1d4ed8"/>
+  <rect x="36" y="112" width="240" height="16" fill="#1d4ed8"/>
+  <text x="56" y="113" font-size="13" font-weight="700" fill="#ffffff">CodeIgniter 4 Core</text>
+
+  <rect x="54" y="144" width="204" height="42" rx="8" fill="#eff4ff" stroke="#c7d7fe"/>
+  <text x="68" y="163" font-size="11.5" font-weight="700" fill="#1e3a8a">Routes &amp; Controllers</text>
+  <text x="68" y="178" font-size="10" fill="#475569">Clean URLs mapped to page views</text>
+
+  <rect x="54" y="196" width="204" height="42" rx="8" fill="#eff4ff" stroke="#c7d7fe"/>
+  <text x="68" y="215" font-size="11.5" font-weight="700" fill="#1e3a8a">Shared Layout Template</text>
+  <text x="68" y="230" font-size="10" fill="#475569">Reusable navbar, header &amp; footer</text>
+
+  <rect x="54" y="248" width="204" height="46" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-dasharray="4 3"/>
+  <text x="68" y="268" font-size="11.5" font-weight="700" fill="#64748b">Models &amp; Migrations</text>
+  <text x="68" y="283" font-size="10" fill="#64748b">Ready for future booking backend</text>
+
+  <path d="M276,200 L314,200" stroke="#94a3b8" stroke-width="2.4"/>
+  <path d="M308,194 L316,200 L308,206" fill="none" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Right: Responsive UI Sections -->
+  <rect x="320" y="88" width="444" height="224" rx="14" fill="#ffffff" stroke="#c7d7fe" stroke-width="2"/>
+  <rect x="320" y="88" width="444" height="40" rx="14" fill="#eff4ff"/>
+  <rect x="320" y="112" width="444" height="16" fill="#eff4ff"/>
+  <text x="340" y="113" font-size="13" font-weight="700" fill="#1e3a8a">Responsive Cafe Interface (Bootstrap &amp; SCSS)</text>
+
+  <g>
+    <rect x="340" y="144" width="194" height="68" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="354" y="166" font-size="12" font-weight="700" fill="#0f172a">Hero &amp; Brand Story</text>
+    <text x="354" y="185" font-size="10.5" fill="#475569">Welcome banner, cafe visuals,</text>
+    <text x="354" y="200" font-size="10.5" fill="#475569">and about highlights</text>
+
+    <rect x="550" y="144" width="194" height="68" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="564" y="166" font-size="12" font-weight="700" fill="#0f172a">Menu Showcase</text>
+    <text x="564" y="185" font-size="10.5" fill="#475569">Categorized food &amp; drink</text>
+    <text x="564" y="200" font-size="10.5" fill="#475569">cards with pricing layout</text>
+
+    <rect x="340" y="226" width="194" height="68" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+    <text x="354" y="248" font-size="12" font-weight="700" fill="#0f172a">Team &amp; Testimonials</text>
+    <text x="354" y="267" font-size="10.5" fill="#475569">Staff showcase and customer</text>
+    <text x="354" y="282" font-size="10.5" fill="#475569">review carousel layout</text>
+
+    <rect x="550" y="226" width="194" height="68" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+    <text x="564" y="248" font-size="12" font-weight="700" fill="#92400e">Reservation UI</text>
+    <text x="564" y="267" font-size="10.5" fill="#92400e">Table booking form interface</text>
+    <text x="564" y="282" font-size="10.5" fill="#92400e">ready for database integration</text>
+  </g>
+</svg>

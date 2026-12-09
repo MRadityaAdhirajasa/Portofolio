@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="800" height="340" fill="#f8fafc"/>
+  <text x="36" y="38" font-size="17" font-weight="700" fill="#0f172a">Trauma Access Data Pipeline</text>
+  <text x="36" y="58" font-size="12" fill="#475569">Three-layer verified SQL workflow feeding a national Tableau map across 8,013 US hospital records</text>
+  
+    <rect x="36.0" y="94" width="165.5" height="116" rx="12" fill="#ffffff" stroke="#c7d7fe" stroke-width="2"/>
+    <circle cx="118.8" cy="124" r="14" fill="#eff4ff"/>
+    <text x="118.75" y="129" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">1</text>
+    <text x="118.8" y="156" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">8,013 Hospitals</text>
+    <text x="118.8" y="176" font-size="10.5" fill="#475569" text-anchor="middle">Raw national</text>
+    <text x="118.8" y="191" font-size="10.5" fill="#475569" text-anchor="middle">facility dataset</text>
+    <path d="M201.5,152 L219.5,152" stroke="#94a3b8" stroke-width="2.2"/>
+         <path d="M214.5,146.5 L221.5,152 L214.5,157.5" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="223.5" y="94" width="165.5" height="116" rx="12" fill="#1d4ed8" stroke="#1d4ed8" stroke-width="2"/>
+    <circle cx="306.3" cy="124" r="14" fill="rgba(255,255,255,0.2)"/>
+    <text x="306.25" y="129" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+    <text x="306.3" y="156" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Standardize</text>
+    <text x="306.3" y="176" font-size="10.5" fill="#dbeafe" text-anchor="middle">Unify 31 trauma</text>
+    <text x="306.3" y="191" font-size="10.5" fill="#dbeafe" text-anchor="middle">level variants</text>
+    <path d="M389,152 L407,152" stroke="#94a3b8" stroke-width="2.2"/>
+         <path d="M402,146.5 L409,152 L402,157.5" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="411.0" y="94" width="165.5" height="116" rx="12" fill="#ecfdf5" stroke="#14b8a6" stroke-width="2"/>
+    <circle cx="493.8" cy="124" r="14" fill="#14b8a6"/>
+    <path d="M487.75,124 L491.75,128 L500.75,119" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="493.8" y="156" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">Gated Marts</text>
+    <text x="493.8" y="176" font-size="10.5" fill="#0f766e" text-anchor="middle">SQL checks on</text>
+    <text x="493.8" y="191" font-size="10.5" fill="#0f766e" text-anchor="middle">every layer</text>
+    <path d="M576.5,152 L594.5,152" stroke="#94a3b8" stroke-width="2.2"/>
+         <path d="M589.5,146.5 L596.5,152 L589.5,157.5" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="598.5" y="94" width="165.5" height="116" rx="12" fill="#1e3a8a" stroke="#1e3a8a" stroke-width="2"/>
+    <circle cx="681.3" cy="124" r="14" fill="#f59e0b"/>
+    <text x="681.25" y="129" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+    <text x="681.3" y="156" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Tableau Map</text>
+    <text x="681.3" y="176" font-size="10.5" fill="#dbeafe" text-anchor="middle">Rank states by</text>
+    <text x="681.3" y="191" font-size="10.5" fill="#dbeafe" text-anchor="middle">&gt;100 km share</text>
+    
+  <rect x="36" y="236" width="728" height="72" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="54" y="254" width="10" height="36" rx="5" fill="#1d4ed8"/>
+  <text x="78" y="269" font-size="12.5" font-weight="700" fill="#0f172a">Beyond the National Median</text>
+  <text x="78" y="288" font-size="11.5" fill="#475569">A reassuring 18.8 km median hid 989 hospitals over 100 km away — showing why tail-share rankings matter.</text>
+</svg>

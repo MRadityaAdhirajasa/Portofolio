@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Detail — Raditya Adhirajasa</title>
+    <meta name="description" content="Project overview, achievements, visual architecture, and tools from Muhammad Raditya Adhirajasa's portfolio.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --blue: #1d4ed8;
+            --blue-dark: #1e3a8a;
+            --blue-soft: #eff4ff;
+            --blue-line: #c7d7fe;
+            --ink: #0f172a;
+            --muted: #475569;
+            --line: #e2e8f0;
+            --bg: #ffffff;
+            --bg-alt: #f8fafc;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.65;
+            color: var(--ink);
+            background: var(--bg);
+        }
+
+        a { color: var(--blue); }
+        .wrap { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
+
+        /* Sticky Top Bar */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--line);
+        }
+        .topbar-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            height: 60px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            color: var(--ink);
+        }
+        .back-link:hover { color: var(--blue); }
+        .top-actions { display: flex; align-items: center; gap: 0.6rem; }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.55rem 1.15rem;
+            border-radius: 8px;
+            background: var(--blue);
+            color: #fff;
+            border: 1px solid var(--blue);
+            font: inherit;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s, transform 0.15s;
+        }
+        .btn:hover { background: var(--blue-dark); border-color: var(--blue-dark); transform: translateY(-1px); }
+        .btn-outline { background: var(--bg); color: var(--blue); border: 1px solid var(--blue-line); }
+        .btn-outline:hover { background: var(--blue-soft); border-color: var(--blue); color: var(--blue-dark); }
+        .btn-sm { padding: 0.42rem 0.9rem; font-size: 0.84rem; }
+
+        /* Hero */
+        .hero { padding: 2.8rem 0 2.4rem; border-bottom: 1px solid var(--line); }
+        .hero-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.55rem;
+            margin-bottom: 0.85rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .pill-cat {
+            background: var(--blue-soft);
+            color: var(--blue);
+            border: 1px solid var(--blue-line);
+            padding: 0.18rem 0.65rem;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        .pill-featured {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 0.18rem 0.65rem;
+            border-radius: 999px;
+            letter-spacing: 0.02em;
+        }
+        .pill-featured i { font-size: 0.68rem; color: #d97706; }
+        .hero-date { color: var(--muted); font-weight: 500; }
+        .hero h1 { font-size: 2.15rem; line-height: 1.2; letter-spacing: -0.6px; margin-bottom: 0.8rem; }
+        .hero-lead { color: var(--muted); font-size: 1.03rem; max-width: 68ch; margin-bottom: 1.35rem; }
+        .cta-row { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1.8rem; }
+
+        /* Hero Figure */
+        .visual-frame {
+            margin: 0;
+            background: var(--bg-alt);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .zoom-trigger {
+            position: relative;
+            display: block;
+            width: 100%;
+            padding: 0;
+            border: 0;
+            background: #fff;
+            cursor: zoom-in;
+            text-align: left;
+        }
+        .zoom-trigger img {
+            display: block;
+            width: 100%;
+            max-height: 480px;
+            object-fit: contain;
+            background: #fff;
+        }
+        .zoom-hint {
+            position: absolute;
+            right: 0.75rem;
+            bottom: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: rgba(15, 23, 42, 0.78);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.3rem 0.65rem;
+            border-radius: 999px;
+            pointer-events: none;
+        }
+        .visual-frame figcaption {
+            padding: 0.8rem 1.15rem;
+            font-size: 0.88rem;
+            color: var(--muted);
+            border-top: 1px solid var(--line);
+            background: var(--bg-alt);
+        }
+
+        /* Content Sections */
+        .detail-section { padding: 2.4rem 0; border-bottom: 1px solid var(--line); }
+        .detail-section.alt { background: var(--bg-alt); }
+        .detail-section h2 {
+            font-size: 1.28rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 1.15rem;
+        }
+        .detail-section h2::after {
+            content: '';
+            display: block;
+            width: 32px;
+            height: 3px;
+            background: var(--blue);
+            border-radius: 2px;
+            margin-top: 0.45rem;
+        }
+        .prose { color: var(--muted); font-size: 0.98rem; max-width: 72ch; }
+        .hint { color: var(--muted); font-size: 0.88rem; margin: -0.45rem 0 1rem; display: flex; align-items: center; gap: 0.45rem; }
+        .hint i { color: var(--blue); }
+
+        /* Key Achievements Grid */
+        .ach-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.9rem;
+        }
+        .ach-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 1rem 1.15rem;
+        }
+        .ach-icon {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--blue-soft);
+            color: var(--blue);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            margin-top: 0.1rem;
+        }
+        .ach-card h3 { font-size: 0.96rem; margin-bottom: 0.25rem; color: var(--ink); }
+        .ach-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
+
+        /* Gallery */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.1rem;
+        }
+        .gallery-card {
+            margin: 0;
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        .gallery-card .zoom-trigger img {
+            aspect-ratio: 16 / 10;
+            object-fit: contain;
+            background: #f8fafc;
+            border-bottom: 1px solid var(--line);
+        }
+        .gallery-card figcaption { padding: 0.9rem 1.1rem; }
+        .gallery-card strong { display: block; font-size: 0.94rem; margin-bottom: 0.2rem; color: var(--ink); }
+        .gallery-card span { display: block; font-size: 0.85rem; color: var(--muted); line-height: 1.45; }
+
+        /* Collapsible Dropdowns (matching Skills section in index.html) */
+        .accordion { display: grid; gap: 0.65rem; }
+        .sub-block { margin-top: 1.6rem; }
+        .accordion details {
+            background: var(--bg);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            transition: border-color 0.15s;
+        }
+        .accordion details:hover, .accordion details[open] { border-color: var(--blue); }
+        .accordion summary {
+            list-style: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.85rem 1.05rem;
+            font-weight: 600;
+            font-size: 0.94rem;
+            color: var(--ink);
+        }
+        .accordion summary::-webkit-details-marker { display: none; }
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 28px;
+            height: 24px;
+            padding: 0 0.45rem;
+            border-radius: 6px;
+            background: var(--blue-soft);
+            color: var(--blue);
+            font-size: 0.76rem;
+            font-weight: 700;
+        }
+        .accordion summary .ico { color: var(--blue); width: 1.1rem; text-align: center; }
+        .accordion summary .chev {
+            margin-left: auto;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--blue-soft);
+            color: var(--blue);
+            font-size: 0.7rem;
+            transition: transform 0.2s, background 0.15s, color 0.15s;
+        }
+        .accordion details[open] .chev { transform: rotate(180deg); background: var(--blue); color: #fff; }
+        .acc-body {
+            padding: 0 1.05rem 1rem;
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.55;
+            animation: rise 0.2s ease both;
+        }
+        .acc-body.indented { padding-left: 3.45rem; }
+        @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+        /* Tech Stack */
+        .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .chip {
+            background: var(--blue-soft);
+            color: var(--blue-dark);
+            border-radius: 6px;
+            padding: 0.3rem 0.75rem;
+            font-size: 0.86rem;
+            font-weight: 500;
+        }
+        .role-list { list-style: none; display: grid; gap: 0.55rem; }
+        .role-list li { font-size: 0.89rem; color: var(--muted); line-height: 1.5; }
+        .role-list strong { color: var(--ink); font-weight: 600; }
+
+        /* Prev / Next Navigation */
+        .pager {
+            padding: 2.2rem 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .pager-link {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            padding: 1rem 1.15rem;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            text-decoration: none;
+            background: var(--bg);
+            transition: border-color 0.15s, background 0.15s;
+        }
+        .pager-link:hover { border-color: var(--blue); background: var(--blue-soft); }
+        .pager-link.next { text-align: right; }
+        .pager-dir { font-size: 0.78rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+        .pager-title { font-size: 0.96rem; font-weight: 600; color: var(--ink); }
+        .pager-link:hover .pager-title { color: var(--blue); }
+
+        /* Empty / 404 */
+        .not-found { padding: 5rem 0; text-align: center; }
+        .not-found h1 { font-size: 1.65rem; margin-bottom: 0.6rem; }
+        .not-found p { color: var(--muted); margin-bottom: 1.5rem; }
+
+        /* Native Dialog Lightbox */
+        dialog.lightbox {
+            margin: auto;
+            padding: 0;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            max-width: min(94vw, 1120px);
+            max-height: 92vh;
+            background: #fff;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+        }
+        dialog.lightbox::backdrop { background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(2px); }
+        .lightbox-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem 1.1rem;
+            border-bottom: 1px solid var(--line);
+            background: var(--bg-alt);
+        }
+        .lightbox-title { font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+        .lightbox-close {
+            border: 1px solid var(--line);
+            background: #fff;
+            color: var(--ink);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .lightbox-close:hover { border-color: var(--blue); color: var(--blue); }
+        .lightbox-body { padding: 1rem; background: #fff; text-align: center; overflow: auto; max-height: calc(92vh - 110px); }
+        .lightbox-body img { max-width: 100%; max-height: 74vh; height: auto; display: inline-block; }
+        .lightbox-cap { padding: 0.75rem 1.1rem; font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); background: var(--bg-alt); }
+
+        footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); font-size: 0.88rem; text-align: center; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+        @media (max-width: 700px) {
+            .hero { padding: 2.1rem 0 1.9rem; }
+            .hero h1 { font-size: 1.65rem; }
+            .ach-grid { grid-template-columns: 1fr; }
+            .acc-body.indented { padding-left: 1.05rem; }
+            .pager { grid-template-columns: 1fr; }
+            .pager-link.next { text-align: left; }
+            .top-actions .btn span { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a id="back-link" class="back-link" href="index.html#projects"><i class="fas fa-arrow-left"></i> Back to Projects</a>
+            <div id="top-actions" class="top-actions"></div>
+        </div>
+    </header>
+
+    <main id="content"></main>
+
+    <footer>
+        <div class="wrap">&copy; Muhammad Raditya Adhirajasa &middot; Bandar Lampung, Indonesia (open to relocation)</div>
+    </footer>
+
+    <dialog id="lightbox" class="lightbox" aria-label="Image preview">
+        <div class="lightbox-head">
+            <span id="lb-title" class="lightbox-title"></span>
+            <button type="button" id="lb-close" class="lightbox-close" aria-label="Close preview"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="lightbox-body">
+            <img id="lb-img" src="" alt="">
+        </div>
+        <p id="lb-cap" class="lightbox-cap"></p>
+    </dialog>
+
+    <script src="projects.js"></script>
+    <script>
+        const params = new URLSearchParams(location.search);
+        const id = params.get('id') || '';
+        const rawFrom = params.get('from') || 'all';
+        const fromType = TYPES[rawFrom] ? rawFrom : 'all';
+        const backHref = fromType !== 'all' ? `index.html?type=${encodeURIComponent(fromType)}#projects` : 'index.html#projects';
+        document.getElementById('back-link').href = backHref;
+
+        const project = getProjectById(id);
+        const root = document.getElementById('content');
+
+        const esc = s => String(s)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+
+        if (!project) {
+            document.title = 'Project Not Found — Raditya Adhirajasa';
+            root.innerHTML = `
+                <section class="not-found">
+                    <div class="wrap">
+                        <h1>Project not found</h1>
+                        <p>The requested project link does not match any entry in the portfolio.</p>
+                        <a class="btn" href="${backHref}"><i class="fas fa-arrow-left"></i> Back to Projects</a>
+                    </div>
+                </section>`;
+        } else {
+            document.title = `${project.title} — Raditya Adhirajasa`;
+            const d = project.detail || null;
+
+            const topActions = document.getElementById('top-actions');
+            if (project.links.length) {
+                const primary = project.links[0];
+                topActions.innerHTML = `<a class="btn btn-sm" href="${primary.url}" target="_blank" rel="noopener noreferrer"><i class="${primary.icon}"></i> <span>${esc(primary.label)}</span></a>`;
+            }
+
+            const heroVisual = project.thumb ? `
+                <figure class="visual-frame">
+                    <button type="button" class="zoom-trigger" data-src="${encodeURI(project.thumb)}" data-title="${esc(project.title)}" data-cap="${esc(d && d.heroCaption ? d.heroCaption : project.tagline)}">
+                        <img src="${encodeURI(project.thumb)}" alt="${esc(project.title)} preview">
+                        <span class="zoom-hint"><i class="fas fa-expand"></i> Click to zoom</span>
+                    </button>
+                    ${d && d.heroCaption ? `<figcaption>${esc(d.heroCaption)}</figcaption>` : ''}
+                </figure>` : '';
+
+            const sections = [];
+
+            // 1. Overview (concise problem & purpose)
+            if (d && d.goal) {
+                sections.push(`
+                    <section class="detail-section">
+                        <div class="wrap">
+                            <h2>Overview</h2>
+                            <p class="prose">${esc(d.goal)}</p>
+                        </div>
+                    </section>`);
+            }
+
+            // 2. Key Achievements (immediately below Overview to spotlight impact)
+            if (d && d.achievements && d.achievements.length) {
+                const cards = d.achievements.map(a => typeof a === 'string'
+                    ? `<div class="ach-card"><span class="ach-icon"><i class="fas fa-check"></i></span><div><p>${esc(a)}</p></div></div>`
+                    : `<div class="ach-card"><span class="ach-icon"><i class="fas fa-check"></i></span><div><h3>${esc(a.title)}</h3><p>${esc(a.desc)}</p></div></div>`
+                ).join('');
+                sections.push(`
+                    <section class="detail-section alt">
+                        <div class="wrap">
+                            <h2>Key Achievements</h2>
+                            <div class="ach-grid">${cards}</div>
+                        </div>
+                    </section>`);
+            }
+
+            // 3. How It Works (visual diagrams first + collapsible step breakdown)
+            if (d && ((d.gallery && d.gallery.length) || (d.pipeline && d.pipeline.length))) {
+                const galleryHtml = d.gallery && d.gallery.length ? `
+                    <div class="gallery">${d.gallery.map(g => `
+                        <figure class="gallery-card">
+                            <button type="button" class="zoom-trigger" data-src="${encodeURI(g.src)}" data-title="${esc(g.title)}" data-cap="${esc(g.caption)}">
+                                <img src="${encodeURI(g.src)}" alt="${esc(g.title)}" loading="lazy">
+                                <span class="zoom-hint"><i class="fas fa-expand"></i> Zoom</span>
+                            </button>
+                            <figcaption>
+                                <strong>${esc(g.title)}</strong>
+                                <span>${esc(g.caption)}</span>
+                            </figcaption>
+                        </figure>`).join('')}</div>` : '';
+
+                const stepsHtml = d.pipeline && d.pipeline.length ? `
+                    <div class="${galleryHtml ? 'sub-block' : ''}">
+                        <p class="hint"><i class="fas fa-hand-pointer"></i> Click a step to see how each stage works.</p>
+                        <div class="accordion">${d.pipeline.map(s => `
+                            <details>
+                                <summary>
+                                    <span class="step-num">${esc(s.stage)}</span>
+                                    <span>${esc(s.title)}</span>
+                                    <span class="chev"><i class="fas fa-chevron-down"></i></span>
+                                </summary>
+                                <div class="acc-body indented">${esc(s.desc)}</div>
+                            </details>`).join('')}</div>
+                    </div>` : '';
+
+                sections.push(`
+                    <section class="detail-section">
+                        <div class="wrap">
+                            <h2>How It Works</h2>
+                            ${galleryHtml}
+                            ${stepsHtml}
+                        </div>
+                    </section>`);
+            }
+
+            // 4. Tech Stack & Tools (scannable chips + optional expandable breakdown)
+            const toolDropdown = d && d.techRoles && d.techRoles.length ? `
+                <div class="accordion sub-block">
+                    <details>
+                        <summary>
+                            <i class="ico fas fa-wrench"></i>
+                            <span>See how each tool is used</span>
+                            <span class="chev"><i class="fas fa-chevron-down"></i></span>
+                        </summary>
+                        <div class="acc-body">
+                            <ul class="role-list">${d.techRoles.map(t => `<li><strong>${esc(t.name)}:</strong> ${esc(t.role)}</li>`).join('')}</ul>
+                        </div>
+                    </details>
+                </div>` : '';
+
+            sections.push(`
+                <section class="detail-section alt">
+                    <div class="wrap">
+                        <h2>Tech Stack &amp; Tools</h2>
+                        <div class="chips">${project.tech.map(t => `<span class="chip">${esc(t)}</span>`).join('')}</div>
+                        ${toolDropdown}
+                    </div>
+                </section>`);
+
+            const scopedList = filterProjects(fromType);
+            const idx = scopedList.findIndex(p => p.id === project.id);
+            const prev = idx > 0 ? scopedList[idx - 1] : null;
+            const next = idx >= 0 && idx < scopedList.length - 1 ? scopedList[idx + 1] : null;
+            const fromSuffix = fromType !== 'all' ? `&from=${encodeURIComponent(fromType)}` : '';
+
+            const pagerHtml = (prev || next) ? `
+                <nav class="wrap pager" aria-label="Adjacent projects">
+                    ${prev ? `<a class="pager-link prev" href="project.html?id=${encodeURIComponent(prev.id)}${fromSuffix}"><span class="pager-dir">&larr; Newer project</span><span class="pager-title">${esc(prev.title)}</span></a>` : '<div></div>'}
+                    ${next ? `<a class="pager-link next" href="project.html?id=${encodeURIComponent(next.id)}${fromSuffix}"><span class="pager-dir">Older project &rarr;</span><span class="pager-title">${esc(next.title)}</span></a>` : '<div></div>'}
+                </nav>` : '';
+
+            root.innerHTML = `
+                <section class="hero">
+                    <div class="wrap">
+                        <div class="hero-meta">
+                            <span class="pill-cat">${esc(TYPES[project.type])}</span>
+                            ${project.featured ? '<span class="pill-featured"><i class="fas fa-star"></i> Featured</span>' : ''}
+                            <span class="hero-date">${esc(fmtDate(project.date))}</span>
+                        </div>
+                        <h1>${esc(project.title)}</h1>
+                        <p class="hero-lead">${esc(project.summary)}</p>
+                        <div class="cta-row">
+                            ${project.links.map((l, i) => `<a class="btn${i > 0 ? ' btn-outline' : ''}" href="${l.url}" target="_blank" rel="noopener noreferrer"><i class="${l.icon}"></i> ${esc(l.label)}</a>`).join('')}
+                        </div>
+                        ${heroVisual}
+                    </div>
+                </section>
+                ${sections.join('')}
+                ${pagerHtml}`;
+
+            // Lightbox handler
+            const dialog = document.getElementById('lightbox');
+            const lbImg = document.getElementById('lb-img');
+            const lbTitle = document.getElementById('lb-title');
+            const lbCap = document.getElementById('lb-cap');
+            document.querySelectorAll('.zoom-trigger').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    lbImg.src = btn.dataset.src;
+                    lbImg.alt = btn.dataset.title;
+                    lbTitle.textContent = btn.dataset.title;
+                    lbCap.textContent = btn.dataset.cap || '';
+                    lbCap.style.display = btn.dataset.cap ? 'block' : 'none';
+                    dialog.showModal();
+                });
+            });
+            document.getElementById('lb-close').addEventListener('click', () => dialog.close());
+            dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+        }
+    </script>
+</body>
+</html>

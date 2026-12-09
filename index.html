@@ -127,20 +127,34 @@
         .filter .count { opacity: 0.7; font-weight: 500; margin-left: 0.25rem; }
 
         .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.4rem; }
-        .card { display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; transition: border-color 0.15s; }
+        .card { position: relative; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; transition: border-color 0.15s; cursor: pointer; }
+        .card.is-featured { border-color: var(--blue-line); }
         .card:hover { border-color: var(--blue); }
+        .card:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
         .thumb { aspect-ratio: 16 / 9; background: var(--blue-soft); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--blue-line); font-size: 2rem; }
         .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
         .thumb img.contain { object-fit: contain; object-position: center; background: #fff; }
-        .card-body { padding: 1.2rem 1.3rem 1.3rem; display: flex; flex-direction: column; flex: 1; }
-        .meta { display: flex; justify-content: space-between; font-size: 0.78rem; font-weight: 600; color: var(--blue); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.45rem; }
-        .meta .date { color: var(--muted); text-transform: none; letter-spacing: 0; }
-        .card h3 { font-size: 1.05rem; line-height: 1.35; margin-bottom: 0.6rem; }
-        .card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1rem; }
+        .card-body { padding: 1.15rem 1.3rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
+        .meta { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.78rem; font-weight: 600; color: var(--blue); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.45rem; }
+        .meta-left { display: inline-flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
+        .badge-featured { display: inline-flex; align-items: center; gap: 0.25rem; background: #fef3c7; color: #92400e; padding: 0.1rem 0.48rem; border-radius: 999px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.03em; }
+        .badge-featured i { font-size: 0.6rem; color: #d97706; }
+        .meta .date { color: var(--muted); text-transform: none; letter-spacing: 0; white-space: nowrap; }
+        .card h3 { font-size: 1.05rem; line-height: 1.35; margin-bottom: 0.45rem; }
+        .card-link { color: inherit; text-decoration: none; transition: color 0.15s; }
+        .card-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+        .card-link:focus-visible { outline: none; }
+        .card:hover .card-link { color: var(--blue); }
+        .card p.tagline { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-bottom: 0.9rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .card .chips { margin-bottom: 1rem; }
-        .links { margin-top: auto; display: flex; flex-wrap: wrap; gap: 1.1rem; }
-        .links a { font-size: 0.88rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; }
+        .card-foot { margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
+        .links { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.9rem; }
+        .links a { font-size: 0.86rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; }
         .links a:hover { text-decoration: underline; }
+        .card-cta { font-size: 0.84rem; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; transition: color 0.15s; }
+        .card-cta i { font-size: 0.75rem; transition: transform 0.15s; }
+        .card:hover .card-cta { color: var(--blue); }
+        .card:hover .card-cta i { transform: translateX(3px); }
 
         /* Motion: one entrance on load, a gentle rise as things scroll into view, small hover lifts */
         @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
@@ -308,6 +322,7 @@
         <div class="wrap">&copy; Muhammad Raditya Adhirajasa &middot; Bandar Lampung, Indonesia (open to relocation)</div>
     </footer>
 
+    <script src="projects.js"></script>
     <script>
         const SKILLS = [
             { icon: 'fas fa-code', title: 'Languages', items: ['Python', 'SQL', 'TypeScript', 'Kotlin', 'PHP'] },
@@ -320,214 +335,6 @@
             { icon: 'fas fa-laptop-code', title: 'Web & Mobile Development', items: ['Vue 3', 'Tailwind CSS', 'Vite', 'Bootstrap', 'SCSS', 'CodeIgniter 4', 'Jetpack Compose', 'Android (Room, WorkManager)'] },
             { icon: 'fas fa-globe', title: 'Spoken Languages', items: ['Indonesian (native)', 'English (conversation)', 'Japanese (JLPT N3)'] }
         ];
-
-        const GH = 'https://github.com/MRadityaAdhirajasa/';
-        const gh = repo => ({ label: 'GitHub', icon: 'fab fa-github', url: GH + repo });
-        const ext = (label, url) => ({ label, icon: 'fas fa-arrow-up-right-from-square', url });
-
-        // type: 'data' | 'aiml' | 'webapp'. date: 'YYYY-MM' (used for sorting, newest first).
-        const PROJECTS = [
-            {
-                title: 'Job Scan & Application Tracker', date: '2026-12', type: 'webapp',
-                tech: ['Vue 3', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Vercel'],
-                summary: 'A mobile-first PWA dashboard for tracking daily job scans, application channels, and pipeline stages from initial scan to interview or offer. Built with Vue 3, TypeScript, and Tailwind CSS on top of Supabase (PostgreSQL with row-level security) and Zod-validated Vercel serverless endpoints for deduplication and ingestion. Includes date, tier, portal, and CV filters alongside CLI scripts that sync local markdown trackers into the database.',
-                links: [gh('job-scan')]
-            },
-            {
-                title: 'E-commerce Batch Data Pipeline', date: '2026-11', type: 'data',
-                tech: ['PySpark', 'dbt', 'Apache Airflow', 'Databricks', 'Delta Lake'],
-                summary: 'A daily batch pipeline that turns raw e-commerce event data into tested, analytics-ready tables on Databricks. PySpark cleans events into bronze and silver Delta tables, dbt builds the incremental fact and mart models behind a Power BI report, and Apache Airflow orchestrates each run. The pipeline is idempotent, so rerunning a date replaces its data instead of duplicating it, which a full end-to-end rerun confirmed, and dbt tests run on every build while raw-data issues stay visible rather than hidden.',
-                links: [gh('ecommerce-de-pipeline')]
-            },
-            {
-                title: 'Reality Check — Screen Time & Routine App', date: '2026-11', type: 'webapp',
-                tech: ['Kotlin', 'Jetpack Compose', 'Room', 'WorkManager'],
-                summary: 'A local-first native Android app that monitors social media screen time and sends customizable routine reminders without relying on external servers. Built in Kotlin with Jetpack Compose (Material 3), Room persistence, UsageStatsManager tracking, and exact AlarmManager and WorkManager scheduling. Handles device-level edge cases including battery-aware screen-off pausing, midnight resets across Indonesian time zones (WIB/WITA/WIT), snooze caps, Doze mode, and reboot recovery.',
-                links: [gh('Reality_Check')]
-            },
-            {
-                title: 'Walmart Retail Data Pipeline', date: '2026-10', type: 'data',
-                tech: ['dbt', 'Apache Airflow', 'Databricks', 'Supabase'],
-                summary: 'An ELT pipeline that moves operational retail data (orders, customers, products, stores, and employees) from Supabase into Databricks, ingesting it via CDC into bronze and loading it incrementally into silver with dbt. The gold layer is a star schema with SCD Type 2 dimensions built from dbt snapshots, so changes are kept as history instead of overwritten. Apache Airflow runs the whole flow and halts before any transformation if ingestion fails, with dbt tests between layers so bad data stops before it reaches gold.',
-                links: [gh('walmart_data_engineer_project')]
-            },
-            {
-                title: 'Agentic RAG for Indonesian Regulatory Documents', date: '2026-09', type: 'aiml',
-                tech: ['LangGraph', 'Qdrant', 'FastAPI'],
-                summary: 'A question-answering agent over PP 28/2025 and OSS BKPM FAQs that cites the exact article and page behind each answer. It is a cyclic 7-node LangGraph agent whose verify node scores every draft against its retrieved context and sends failures back to retrieval with different parameters. Chunking by legal article (829 chunks) with hybrid Qdrant retrieval and cross-encoder reranking reached recall@10 of 0.73, at USD 0.43 per 1,000 questions, and all 4 out-of-corpus test questions were refused instead of fabricated.',
-                links: [gh('agentic-rag-regdocs')]
-            },
-            {
-                title: 'Card Portfolio Leakage Analysis', date: '2026-09', type: 'data',
-                tech: ['PostgreSQL', 'Docker', 'Power BI (DAX)'],
-                summary: 'An analysis of where a card portfolio loses money to declined transactions, and which part the bank can actually fix. I modeled 13.3M card transactions into a PostgreSQL star schema in Docker and quantified $4.17M of declined-transaction leakage, of which only 12.8% was bank-fixable. Stale card-on-file credentials turned out to be the actionable driver: a 29x higher decline rate worth $365,061. Channel-level fraud comparisons were withheld because fraud labels covered only 67% of rows and the labeling regime changed in 2017.',
-                links: [gh('data-analyst-portfolio/tree/main/finansial-transaction-analytics')]
-            },
-            {
-                title: 'US Hospital Trauma Access', date: '2026-09', type: 'data',
-                tech: ['PostgreSQL', 'Tableau'],
-                summary: 'Measures how far US hospitals sit from the nearest major trauma center. A three-layer SQL pipeline (raw, staging, mart) over 8,013 hospital records gates each layer behind verification queries and normalizes 31 trauma-designation variants before feeding Tableau. The reassuring 18.8 km national median concealed 989 hospitals beyond 100 km, which makes the case for ranking states by their share above 100 km rather than by median distance.',
-                links: [ext('Tableau Public', 'https://public.tableau.com/views/USHospitalTraumaAccess/Dashboard1')]
-            },
-            {
-                title: 'Biller Analytics Pipeline', date: '2026-09', type: 'data',
-                tech: ['Python', 'PostgreSQL', 'Tableau'],
-                summary: 'An Excel-to-warehouse pipeline for 200,000 bill-payment transactions. Python (pandas, psycopg2) loads the data into a staging layer, SQL derives a star schema with surrogate keys, and Tableau connects live to the warehouse rather than to a static extract. The analysis flags that April held a single day of data, so the apparent volume drop is a coverage limit rather than a performance decline, and documents the decision to treat pending payments as unsuccessful.',
-                links: [ext('Tableau Public', 'https://public.tableau.com/views/Book1_17760717152110/TransactionReport')]
-            },
-            {
-                title: 'Coffee Shop Sales Analysis', date: '2026-09', type: 'data',
-                tech: ['Google Sheets', 'Looker Studio'],
-                summary: 'A sales analysis for a three-store coffee chain done entirely in Google Sheets, with no database or scripting, and published as an interactive Looker Studio dashboard over 149,116 transactions. Normalizing weekday against weekend revenue by day count (130 against 51 days) cut an apparent weekday advantage to under 1.2% per day, and separating volume from value showed the top-selling product was not the top revenue driver.',
-                links: [ext('Looker Studio', 'https://datastudio.google.com/reporting/dd257a9e-f591-4e20-b7d4-b4c97d23618a')]
-            },
-            {
-                title: 'The Faithfulness Cost of CoT Compression', date: '2026-08', type: 'aiml',
-                tech: ['QLoRA', 'Qwen3', 'Counterfactual Evaluation'],
-                summary: 'A study of whether a distilled model\'s stated reasoning actually causes its answer. Across 16 QLoRA fine-tuning runs on two Qwen3 students and four chain-of-thought supervision densities, I measured faithfulness with three counterfactual tests rather than final-answer accuracy alone. The trade-off ran opposite to the hypothesis: long-CoT students scored 76-83% on mistake sensitivity against 97-99% for moderate CoT, while costing 3.9x the tokens for 2.84 accuracy points.',
-                links: [gh('cot-faithfulness-cost')]
-            },
-            {
-                title: 'Does Granularity Still Matter Under QLoRA?', date: '2026-08', type: 'aiml',
-                tech: ['CoT Distillation', 'QLoRA', 'GSM8K'],
-                summary: 'Tests whether the level of detail in a teacher\'s rationale changes what a student model learns. I ran 14 QLoRA distillation runs on GSM8K with problems, gold answers, and hyperparameters held constant so rationale length was the only variable. Measuring each student before distillation reversed the headline: distillation added 24.0 points to the 0.6B student, but half the configurations left the 1.7B student below the model that was never trained. The granularity question itself is reported as a null result.',
-                links: [gh('cot-granularity-qlora')]
-            },
-            {
-                title: 'LLM-as-a-Judge Evaluation Pipeline', date: '2026-03', type: 'aiml',
-                tech: ['Langfuse', 'Gemini'],
-                summary: 'A repeatable evaluation pipeline for an Indonesian public-services QA agent, built so each prompt or model change is measured against previous runs instead of judged by impression. Rubric scores are pushed to Langfuse as dataset experiments. The work showed a high judge score can be meaningless: the rubric returned 4.93 of 5 while the citations pointed at unrelated sites, because it never sees the retrieved sources. Human-agreement and cross-judge validation are specified as prerequisites before any score drives a decision.',
-                links: [gh('llm-judge-langfuse')]
-            },
-            {
-                title: 'RAG Chatbot with Inline LLM-as-a-Judge', date: '2026-02', type: 'aiml',
-                tech: ['Vertex AI RAG Engine', 'Streamlit', 'Docker'],
-                summary: 'An OSS BKPM licensing chatbot that scores its own output in production. A stronger judge model rates each answer on 5 criteria and shows the scores as a card beneath the chat bubble rather than in a separate dashboard. The inline scores exposed a weakness in the rubric itself, since a useless answer still scored full marks on coherence, showing that a plain average across criteria misleads. Shipped on Hugging Face Spaces via Docker with per-IP rate limiting at 15 chats per day.',
-                links: [gh('rag-chatbot-llm-judge')]
-            },
-            {
-                title: 'Smart Waste Classification System', date: '2025-11', type: 'aiml',
-                tech: ['YOLOv8', 'Streamlit Cloud'],
-                summary: 'A waste detector meant to make sorting easier from a single photo. I fine-tuned YOLOv8 on a custom waste dataset, using targeted augmentation to counter severe class imbalance and improve detection accuracy, then deployed it as a CPU-only inference service on Streamlit Cloud so it runs without any GPU dependency.',
-                links: [ext('Live Demo', 'https://waste-detection-yolov8.streamlit.app/'), gh('garbage-detection-yolov8')]
-            },
-            {
-                title: 'Real-Time Privacy Preservation Module', date: '2025-11', type: 'aiml',
-                tech: ['OpenCV', 'YOLOv8-Face', 'NumPy'],
-                summary: 'A CCTV face-anonymization tool for data-privacy compliance that runs in real time on standard CPU hardware. Replacing Haar Cascades with YOLOv8-Face made detection more reliable on side-profile and low-light frames, and a distance-aware Gaussian blur scales its radius to the size of each detected face.',
-                links: [gh('Real-Time-Privacy-Blur-Face-Anonymization-')]
-            },
-            {
-                title: 'Pistachio Species Classification', date: '2025-11', type: 'aiml',
-                tech: ['Custom CNN', 'TensorFlow/Keras', 'OpenCV'],
-                summary: 'An image classifier that tells pistachio species apart, built as a CNN from scratch in TensorFlow/Keras rather than from a pretrained model. Strict train, validation, and test splits prevent leakage, and image augmentation (rotation, shift, zoom) narrowed the gap between training and validation accuracy.',
-                links: [ext('Google Colab', 'https://colab.research.google.com/drive/13izQ9UD_kCgcyYAaQ1l5XI3qc5RtRexN?usp=sharing')]
-            },
-            {
-                title: 'Tokopedia Review Scraper', date: '2025-11', type: 'data',
-                tech: ['Selenium', 'BeautifulSoup'],
-                summary: 'A scraper that collects product reviews from Tokopedia for later analysis. Selenium WebDriver automates the browser to get through lazy-loading infinite scroll and multi-level pagination, and BeautifulSoup parses usernames, review text, and ratings out of the HTML. Custom user-agents and driver configuration keep it stable across long sessions.',
-                links: [gh('Tokopedia-Scraping-using-Selenium-and-BeautifulSoup')]
-            },
-            {
-                title: 'Hadoop Sentiment Analysis', date: '2025-11', type: 'data',
-                tech: ['Hadoop Streaming', 'MapReduce', 'Naive Bayes'],
-                summary: 'A distributed text-processing pipeline on Hadoop Streaming that runs preprocessing, tokenization, and word-frequency extraction as mapper and reducer stages. Sentiment is classified with Naive Bayes implemented from scratch on the distributed probability counts rather than through a library call, and word clouds compare the language patterns of each sentiment label.',
-                links: [gh('Hadoop-Sentiment-Analysis')]
-            },
-            {
-                title: 'Interactive Sentiment Analysis Pipeline', date: '2025-10', type: 'aiml',
-                tech: ['Streamlit', 'Scikit-learn', 'Bahasa Indonesia NLP'],
-                summary: 'A Streamlit app that lets non-technical users run a full Indonesian-language sentiment experiment without writing code, from ingestion and automatic labeling through training, evaluation, and real-time inference. Feature-extraction methods and Scikit-learn classifiers are configurable, and the processed datasets and model artifacts can be downloaded so results are reproducible.',
-                links: [gh('streamlit-indonesian-sentiment-pipeline')]
-            },
-            {
-                title: 'Speech Emotion Recognition', date: '2025-06', type: 'aiml',
-                tech: ['CRNN (CNN + BiLSTM)', 'TensorFlow', 'Streamlit'],
-                summary: 'My undergraduate thesis: a model that recognizes a speaker\'s emotion from audio. The CRNN (CNN + BiLSTM) architecture over audio spectral features reached 68% accuracy on CREMA-D, outperforming the published CNN baseline by 10 percentage points. Pitch-shifting and time-stretching augmentation hardened it against noise, and it is deployed as an interactive Streamlit web app.',
-                links: [ext('Live Demo', 'https://speech-emotion-recognition-cnn-bilstm-model.streamlit.app/'), gh('Speech_Emotion_Recognition_CNN_Log-Mel-Spectogram')]
-            },
-            {
-                title: 'Book Recommendation System', date: '2025-02', type: 'aiml',
-                tech: ['SVD', 'TF-IDF', 'Collaborative Filtering'],
-                summary: 'A hybrid recommender that combines collaborative filtering (SVD over a user-item matrix) with content-based filtering (TF-IDF and cosine similarity). The collaborative side captures latent reader preferences and improves on a popularity baseline, while author-similarity recommendations cover the cold-start case where a user has no rating history.',
-                links: [gh('Book_Recommendation_System')]
-            },
-            {
-                title: 'Air Quality Analysis Dashboard', date: '2025-01', type: 'data',
-                tech: ['Python', 'Streamlit'],
-                summary: 'An analysis of multi-year hourly air-quality readings from monitoring stations in China, covering PM2.5, PM10, SO2, NO2, CO, O3, and weather variables. It identifies which stations stay consistently cleanest and when pollutants peak during rush hours, and delivers the findings as a public Streamlit dashboard for non-technical readers.',
-                links: [ext('Live Demo', 'https://airqualityanalysis2712.streamlit.app/'), gh('Air_Quality_Analysis')]
-            },
-            {
-                title: 'Loan Repayment Prediction', date: '2024-04', type: 'aiml',
-                tech: ['Random Forest', 'Scikit-learn', 'Seaborn'],
-                summary: 'Predicts whether a loan will be repaid on time. After profiling and cleaning the loan records (missing values, outliers, and schema inconsistencies), I benchmarked a Random Forest against a logistic regression baseline on ROC-AUC, where it performed better, and visualized the strongest drivers of repayment timeliness.',
-                links: [ext('Google Colab', 'https://colab.research.google.com/drive/12gCyjisSX-PCf1VXJw3bSldQaIrG0D0N?usp=sharing')]
-            },
-            {
-                title: 'US Flight Delay Visualization', date: '2023-11', type: 'data',
-                tech: ['Tableau', 'Excel'],
-                summary: 'A Tableau dashboard on where US flight delays concentrate. I cleaned and standardized the flight records in Excel, resolving inconsistent airport codes and missing timestamps, then built a geographic delay map that ranks the worst-performing airports and filters by carrier and route. The delays cluster in a small number of hub airports, pointing toward hub congestion rather than route distance.',
-                links: [ext('Tableau Public', 'https://public.tableau.com/app/profile/bejo.subejo/viz/FlightDelay_17006300929420/USFlightDelay')]
-            },
-            {
-                title: 'Traditional Attire Ordering Web App', date: '2023-11', type: 'webapp',
-                tech: ['PHP', 'MySQL', 'Bootstrap'],
-                summary: 'A multi-role e-commerce web application for ordering traditional Indonesian attire, built with PHP, MySQL, and Bootstrap. Supports three role-specific workflows across a four-table relational schema: customers browse the catalog, manage carts, pay, and receive status updates; admins handle product CRUD and order management; and expedition staff update shipment tracking and delivery notifications.',
-                links: [gh('web-pemesanan-baju-adat')]
-            },
-            {
-                title: 'Mushroom Classification', date: '2023-10', type: 'aiml',
-                tech: ['K-Nearest Neighbors', 'Scikit-learn', 'Matplotlib'],
-                summary: 'An early machine-learning project that classifies mushrooms as edible or poisonous from categorical features. I ran exploratory analysis, encoded the features for distance-based modeling, and tuned K through grid search with cross-validation. The near-perfect result comes from how cleanly the dataset separates rather than from model complexity.',
-                links: [ext('Google Colab', 'https://colab.research.google.com/drive/1Ya7TjEs93IbTI1hRXnZXlNfxa5ifZcsZ?usp=sharing')]
-            },
-            {
-                title: 'SANARA Cafe Web (CodeIgniter 4)', date: '2023-10', type: 'webapp',
-                tech: ['CodeIgniter 4', 'PHP', 'Bootstrap', 'SCSS'],
-                summary: 'A university web-development project for SANARA Cafe built on CodeIgniter 4 and a responsive Bootstrap/SCSS frontend template. Sets up MVC routing, layout inheritance, and a static restaurant interface covering hero, menu, team, and reservation sections as the frontend foundation for a cafe booking site.',
-                links: [gh('Web-Reservasi-Cafe-CI4')]
-            }
-        ].sort((a, b) => b.date.localeCompare(a.date)); // stable: same-month projects keep the order above
-
-        // Thumbnail per project title: a screenshot in Screenshot/, or a generated drawing in Screenshot/illustrations/.
-        // To swap an illustration for a real screenshot, drop the file in Screenshot/ and change the path here.
-        const SS = 'Screenshot/', IL = 'Screenshot/illustrations/';
-        const THUMBS = {
-            'Job Scan & Application Tracker': IL + 'job-scan.svg',
-            'E-commerce Batch Data Pipeline': SS + 'E-commerce Batch Data Pipeline.png',
-            'Reality Check — Screen Time & Routine App': IL + 'reality-check.svg',
-            'Walmart Retail Data Pipeline': SS + 'Walmart Retail Data Pipeline.png',
-            'Agentic RAG for Indonesian Regulatory Documents': IL + 'agentic-rag-regdocs.svg',
-            'Card Portfolio Leakage Analysis': SS + 'Card Portfolio Leakage Analysis.png',
-            'US Hospital Trauma Access': SS + 'US Hospital Trauma Access.png',
-            'Biller Analytics Pipeline': SS + 'Biller Analytics Pipeline.png',
-            'Coffee Shop Sales Analysis': SS + 'Coffee Shop Sales Analysis.png',
-            'Smart Waste Classification System': IL + 'smart-waste-classification.svg',
-            'The Faithfulness Cost of CoT Compression': IL + 'cot-faithfulness-cost.svg',
-            'Does Granularity Still Matter Under QLoRA?': IL + 'cot-granularity-qlora.svg',
-            'LLM-as-a-Judge Evaluation Pipeline': IL + 'llm-judge-langfuse.svg',
-            'RAG Chatbot with Inline LLM-as-a-Judge': IL + 'rag-chatbot-llm-judge.svg',
-            'Real-Time Privacy Preservation Module': IL + 'privacy-blur.svg',
-            'Pistachio Species Classification': IL + 'pistachio-classification.svg',
-            'Tokopedia Review Scraper': IL + 'tokopedia-scraper.svg',
-            'Hadoop Sentiment Analysis': IL + 'hadoop-sentiment.svg',
-            'Interactive Sentiment Analysis Pipeline': IL + 'sentiment-pipeline.svg',
-            'Speech Emotion Recognition': IL + 'speech-emotion-recognition.svg',
-            'Book Recommendation System': IL + 'book-recommendation.svg',
-            'Air Quality Analysis Dashboard': IL + 'air-quality.svg',
-            'Loan Repayment Prediction': IL + 'loan-repayment.svg',
-            'US Flight Delay Visualization': IL + 'flight-delay.svg',
-            'Traditional Attire Ordering Web App': IL + 'baju-adat-order.svg',
-            'Mushroom Classification': IL + 'mushroom-classification.svg',
-            'SANARA Cafe Web (CodeIgniter 4)': IL + 'sanara-cafe.svg'
-        };
-        const CONTAIN = ['E-commerce Batch Data Pipeline', 'Walmart Retail Data Pipeline']; // wide diagrams: show whole image instead of cropping
-
-        const TYPES = { all: 'All', data: 'Data', aiml: 'AI / ML', webapp: 'Web/App' };
-        const TYPE_ICON = { data: 'fas fa-database', aiml: 'fas fa-brain', webapp: 'fas fa-laptop-code' };
-        const fmtDate = d => new Date(d + '-01').toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 
         // Fade elements in the first time they scroll into view.
         const io = new IntersectionObserver(entries => entries.forEach(e => {
@@ -542,33 +349,42 @@
             </details>`).join('');
 
         function showProjects(type) {
-            const list = PROJECTS.filter(p => type === 'all' || p.type === type);
-            document.querySelectorAll('.filter').forEach(b => b.classList.toggle('active', b.dataset.type === type));
+            const activeType = TYPES[type] ? type : 'all';
+            const list = filterProjects(activeType);
+            const fromParam = activeType !== 'all' ? `&from=${encodeURIComponent(activeType)}` : '';
+            document.querySelectorAll('.filter').forEach(b => b.classList.toggle('active', b.dataset.type === activeType));
             document.getElementById('projects-container').innerHTML = list.map(p => `
-                <article class="card">
-                    <div class="thumb">${THUMBS[p.title]
-                        ? `<img src="${encodeURI(THUMBS[p.title])}" alt="${p.title} preview" loading="lazy"${CONTAIN.includes(p.title) ? ' class="contain"' : ''}>`
+                <article class="card${p.featured ? ' is-featured' : ''}">
+                    <div class="thumb">${p.thumb
+                        ? `<img src="${encodeURI(p.thumb)}" alt="${p.title} preview" loading="lazy"${p.contain ? ' class="contain"' : ''}>`
                         : `<i class="${TYPE_ICON[p.type]}"></i>`}</div>
                     <div class="card-body">
-                        <div class="meta"><span>${TYPES[p.type]}</span><span class="date">${fmtDate(p.date)}</span></div>
-                        <h3>${p.title}</h3>
-                        <p>${p.summary}</p>
+                        <div class="meta">
+                            <span class="meta-left">${TYPES[p.type]}${p.featured ? '<span class="badge-featured"><i class="fas fa-star"></i> Featured</span>' : ''}</span>
+                            <span class="date">${fmtDate(p.date)}</span>
+                        </div>
+                        <h3><a class="card-link" href="project.html?id=${encodeURIComponent(p.id)}${fromParam}">${p.title}</a></h3>
+                        <p class="tagline">${p.tagline}</p>
                         <div class="chips">${p.tech.map(t => `<span class="chip">${t}</span>`).join('')}</div>
-                        <div class="links">${p.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer"><i class="${l.icon}"></i> ${l.label}</a>`).join('')}</div>
+                        <div class="card-foot">
+                            <div class="links">${p.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer"><i class="${l.icon}"></i> ${l.label}</a>`).join('')}</div>
+                            <span class="card-cta" aria-hidden="true">${p.detail ? 'Case study' : 'Details'} <i class="fas fa-arrow-right"></i></span>
+                        </div>
                     </div>
                 </article>`).join('');
             reveal('.card');
         }
 
         document.getElementById('filters').innerHTML = Object.entries(TYPES).map(([key, label]) => {
-            const n = PROJECTS.filter(p => key === 'all' || p.type === key).length;
+            const n = filterProjects(key).length;
             return `<button type="button" class="filter" data-type="${key}">${label}<span class="count">${n}</span></button>`;
         }).join('');
         document.getElementById('filters').addEventListener('click', e => {
             const btn = e.target.closest('.filter');
             if (btn) showProjects(btn.dataset.type);
         });
-        showProjects('all');
+        const initialType = new URLSearchParams(location.search).get('type') || 'all';
+        showProjects(initialType);
         reveal('.section-title, .entry, .skills details, .hint, .filters');
 
         // Mobile menu
