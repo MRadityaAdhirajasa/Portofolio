@@ -206,12 +206,12 @@
             <div>
                 <p class="eyebrow">Data Engineering &middot; Data Science</p>
                 <h1>Muhammad Raditya Adhirajasa</h1>
-                <p class="lead">Computer Science graduate with data internships at <strong>Telkom Indonesia</strong> and <strong>BPS RI</strong>. At Telkom I modeled the BKPM enterprise registry with SQL cleaning and ingestion pipelines, built a RAG pipeline on Vertex AI that lifted answer accuracy from 61% to 88%, and benchmarked Gemini fine-tuning against AutoML baselines. At BPS RI I built reproducible Python pipelines and a validated K-Means model over 300,000 household records. My personal projects add Databricks pipelines with Airflow, PySpark, and dbt, and SQL analysis of 13.3M card transactions.</p>
+                <p class="lead">Computer Science graduate experienced in turning messy public-sector data into reliable pipelines and AI workflows at <strong>Telkom Indonesia</strong> and <strong>BPS RI</strong>. At Telkom, I modeled the BKPM enterprise registry with SQL cleaning pipelines, engineered a GCP (Vertex AI) RAG system for OSS licensing support, and built stakeholder quality reporting with Langfuse and Looker Studio. At BPS RI, I turned national socio-economic survey data into a reproducible Python and K-Means social-aid targeting workflow. My data stack also spans Databricks, Apache Airflow, PySpark, dbt, PostgreSQL, and Power BI.</p>
                 <div class="connect">
                     <a class="btn" href="cv.html"><i class="fas fa-file-lines"></i> View CV</a>
                     <a class="icon-link" href="https://www.linkedin.com/in/muhammad-raditya-adhirajasa/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                     <a class="icon-link" href="https://github.com/MRadityaAdhirajasa" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a class="icon-link" href="mailto:radityaadhirajasaa@gmail.com" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                    <a class="icon-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=radityaadhirajasaa@gmail.com" target="_blank" rel="noopener" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
                 </div>
             </div>
         </div>
@@ -278,8 +278,9 @@
                 </div>
                 <p class="sub">Artificial Intelligence, Declarative Programming, Computer Networks</p>
                 <ul>
-                    <li>Taught hands-on Python lab sessions and debugging clinics to 100+ students across three semesters, reaching a 100% completion rate in Declarative Programming.</li>
-                    <li>Authored the Artificial Intelligence Python lab curriculum with custom datasets and reusable Scikit-learn and TensorFlow templates adopted by subsequent cohorts.</li>
+                    <li>Taught hands-on lab sessions to 100+ students across three semesters, converting machine learning, logic programming, and networking theory into runnable Python implementations.</li>
+                    <li>Authored the Artificial Intelligence Python lab curriculum with custom datasets and reusable Scikit-learn and TensorFlow templates adopted as primary lab material by subsequent cohorts.</li>
+                    <li>Ran intensive debugging clinics on student projects, mentoring cohorts end-to-end from data preprocessing to model evaluation and reaching a 100% course completion rate in Declarative Programming.</li>
                 </ul>
             </div>
         </div>
@@ -304,18 +305,19 @@
     </section>
 
     <footer>
-        <div class="wrap">&copy; Muhammad Raditya Adhirajasa &middot; Bandar Lampung, Indonesia (open to relocation: Jakarta / Jabodetabek)</div>
+        <div class="wrap">&copy; Muhammad Raditya Adhirajasa &middot; Bandar Lampung, Indonesia (open to relocation)</div>
     </footer>
 
     <script>
         const SKILLS = [
-            { icon: 'fas fa-code', title: 'Languages', items: ['Python', 'SQL'] },
+            { icon: 'fas fa-code', title: 'Languages', items: ['Python', 'SQL', 'TypeScript', 'Kotlin', 'PHP'] },
             { icon: 'fas fa-cogs', title: 'Orchestration & Processing', items: ['Apache Airflow', 'PySpark', 'Databricks (Jobs, Unity Catalog, SQL warehouse)', 'Delta Lake'] },
             { icon: 'fas fa-project-diagram', title: 'Transformation & Modeling', items: ['dbt (incremental models, snapshots, tests)', 'Dimensional modeling', 'SCD Type 2', 'Medallion architecture', 'ERD design'] },
-            { icon: 'fas fa-database', title: 'Databases & DevOps', items: ['PostgreSQL', 'Supabase', 'NoSQL', 'Docker', 'Docker Compose', 'Git', 'GitHub Actions', 'DBeaver'] },
+            { icon: 'fas fa-database', title: 'Databases & DevOps', items: ['PostgreSQL', 'MySQL', 'Supabase', 'NoSQL', 'Docker', 'Docker Compose', 'Git', 'GitHub Actions', 'Vercel', 'DBeaver'] },
             { icon: 'fas fa-brain', title: 'Machine Learning & Statistics', items: ['Scikit-learn', 'TensorFlow', 'PyTorch', 'Deep learning', 'LLM fine-tuning (QLoRA, PEFT)', 'OpenCV', 'Classification', 'Clustering'] },
             { icon: 'fas fa-chart-bar', title: 'Analytics & Visualization', items: ['Power BI', 'Tableau', 'Looker Studio', 'Streamlit', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Google Sheets'] },
             { icon: 'fas fa-network-wired', title: 'LLM Systems & Retrieval', items: ['LangGraph', 'RAG', 'Qdrant vector database', 'Prompt engineering', 'Vertex AI RAG Engine', 'Langfuse tracing', 'LLM-as-a-judge evaluation', 'Google Cloud Platform', 'FastAPI'] },
+            { icon: 'fas fa-laptop-code', title: 'Web & Mobile Development', items: ['Vue 3', 'Tailwind CSS', 'Vite', 'Bootstrap', 'SCSS', 'CodeIgniter 4', 'Jetpack Compose', 'Android (Room, WorkManager)'] },
             { icon: 'fas fa-globe', title: 'Spoken Languages', items: ['Indonesian (native)', 'English (conversation)', 'Japanese (JLPT N3)'] }
         ];
 
@@ -323,13 +325,25 @@
         const gh = repo => ({ label: 'GitHub', icon: 'fab fa-github', url: GH + repo });
         const ext = (label, url) => ({ label, icon: 'fas fa-arrow-up-right-from-square', url });
 
-        // type: 'data' | 'aiml'. date: 'YYYY-MM' (used for sorting, newest first).
+        // type: 'data' | 'aiml' | 'webapp'. date: 'YYYY-MM' (used for sorting, newest first).
         const PROJECTS = [
+            {
+                title: 'Job Scan & Application Tracker', date: '2026-12', type: 'webapp',
+                tech: ['Vue 3', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Vercel'],
+                summary: 'A mobile-first PWA dashboard for tracking daily job scans, application channels, and pipeline stages from initial scan to interview or offer. Built with Vue 3, TypeScript, and Tailwind CSS on top of Supabase (PostgreSQL with row-level security) and Zod-validated Vercel serverless endpoints for deduplication and ingestion. Includes date, tier, portal, and CV filters alongside CLI scripts that sync local markdown trackers into the database.',
+                links: [gh('job-scan')]
+            },
             {
                 title: 'E-commerce Batch Data Pipeline', date: '2026-11', type: 'data',
                 tech: ['PySpark', 'dbt', 'Apache Airflow', 'Databricks', 'Delta Lake'],
                 summary: 'A daily batch pipeline that turns raw e-commerce event data into tested, analytics-ready tables on Databricks. PySpark cleans events into bronze and silver Delta tables, dbt builds the incremental fact and mart models behind a Power BI report, and Apache Airflow orchestrates each run. The pipeline is idempotent, so rerunning a date replaces its data instead of duplicating it, which a full end-to-end rerun confirmed, and dbt tests run on every build while raw-data issues stay visible rather than hidden.',
                 links: [gh('ecommerce-de-pipeline')]
+            },
+            {
+                title: 'Reality Check — Screen Time & Routine App', date: '2026-11', type: 'webapp',
+                tech: ['Kotlin', 'Jetpack Compose', 'Room', 'WorkManager'],
+                summary: 'A local-first native Android app that monitors social media screen time and sends customizable routine reminders without relying on external servers. Built in Kotlin with Jetpack Compose (Material 3), Room persistence, UsageStatsManager tracking, and exact AlarmManager and WorkManager scheduling. Handles device-level edge cases including battery-aware screen-off pausing, midnight resets across Indonesian time zones (WIB/WITA/WIT), snooze caps, Doze mode, and reboot recovery.',
+                links: [gh('Reality_Check')]
             },
             {
                 title: 'Walmart Retail Data Pipeline', date: '2026-10', type: 'data',
@@ -458,10 +472,22 @@
                 links: [ext('Tableau Public', 'https://public.tableau.com/app/profile/bejo.subejo/viz/FlightDelay_17006300929420/USFlightDelay')]
             },
             {
+                title: 'Traditional Attire Ordering Web App', date: '2023-11', type: 'webapp',
+                tech: ['PHP', 'MySQL', 'Bootstrap'],
+                summary: 'A multi-role e-commerce web application for ordering traditional Indonesian attire, built with PHP, MySQL, and Bootstrap. Supports three role-specific workflows across a four-table relational schema: customers browse the catalog, manage carts, pay, and receive status updates; admins handle product CRUD and order management; and expedition staff update shipment tracking and delivery notifications.',
+                links: [gh('web-pemesanan-baju-adat')]
+            },
+            {
                 title: 'Mushroom Classification', date: '2023-10', type: 'aiml',
                 tech: ['K-Nearest Neighbors', 'Scikit-learn', 'Matplotlib'],
                 summary: 'An early machine-learning project that classifies mushrooms as edible or poisonous from categorical features. I ran exploratory analysis, encoded the features for distance-based modeling, and tuned K through grid search with cross-validation. The near-perfect result comes from how cleanly the dataset separates rather than from model complexity.',
                 links: [ext('Google Colab', 'https://colab.research.google.com/drive/1Ya7TjEs93IbTI1hRXnZXlNfxa5ifZcsZ?usp=sharing')]
+            },
+            {
+                title: 'SANARA Cafe Web (CodeIgniter 4)', date: '2023-10', type: 'webapp',
+                tech: ['CodeIgniter 4', 'PHP', 'Bootstrap', 'SCSS'],
+                summary: 'A university web-development project for SANARA Cafe built on CodeIgniter 4 and a responsive Bootstrap/SCSS frontend template. Sets up MVC routing, layout inheritance, and a static restaurant interface covering hero, menu, team, and reservation sections as the frontend foundation for a cafe booking site.',
+                links: [gh('Web-Reservasi-Cafe-CI4')]
             }
         ].sort((a, b) => b.date.localeCompare(a.date)); // stable: same-month projects keep the order above
 
@@ -469,7 +495,9 @@
         // To swap an illustration for a real screenshot, drop the file in Screenshot/ and change the path here.
         const SS = 'Screenshot/', IL = 'Screenshot/illustrations/';
         const THUMBS = {
+            'Job Scan & Application Tracker': IL + 'job-scan.svg',
             'E-commerce Batch Data Pipeline': SS + 'E-commerce Batch Data Pipeline.png',
+            'Reality Check — Screen Time & Routine App': IL + 'reality-check.svg',
             'Walmart Retail Data Pipeline': SS + 'Walmart Retail Data Pipeline.png',
             'Agentic RAG for Indonesian Regulatory Documents': IL + 'agentic-rag-regdocs.svg',
             'Card Portfolio Leakage Analysis': SS + 'Card Portfolio Leakage Analysis.png',
@@ -491,12 +519,14 @@
             'Air Quality Analysis Dashboard': IL + 'air-quality.svg',
             'Loan Repayment Prediction': IL + 'loan-repayment.svg',
             'US Flight Delay Visualization': IL + 'flight-delay.svg',
-            'Mushroom Classification': IL + 'mushroom-classification.svg'
+            'Traditional Attire Ordering Web App': IL + 'baju-adat-order.svg',
+            'Mushroom Classification': IL + 'mushroom-classification.svg',
+            'SANARA Cafe Web (CodeIgniter 4)': IL + 'sanara-cafe.svg'
         };
         const CONTAIN = ['E-commerce Batch Data Pipeline', 'Walmart Retail Data Pipeline']; // wide diagrams: show whole image instead of cropping
 
-        const TYPES = { all: 'All', data: 'Data', aiml: 'AI / ML' };
-        const TYPE_ICON = { data: 'fas fa-database', aiml: 'fas fa-brain' };
+        const TYPES = { all: 'All', data: 'Data', aiml: 'AI / ML', webapp: 'Web/App' };
+        const TYPE_ICON = { data: 'fas fa-database', aiml: 'fas fa-brain', webapp: 'fas fa-laptop-code' };
         const fmtDate = d => new Date(d + '-01').toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
 
         // Fade elements in the first time they scroll into view.
