@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Muhammad Raditya Adhirajasa</title>
+  <meta name="description" content="Curriculum Vitae of Muhammad Raditya Adhirajasa — Data Engineer." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,600;0,700;1,600;1,700&family=Montserrat:ital,wght@0,800;0,900;1,800;1,900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       1. PERSONA 3 RELOAD PAGE CHROME (HUD & BACKGROUND ONLY)
+       ========================================================================= */
+    :root {
+      --bg-abyss: #030818;
+      --bg-ocean: #071530;
+      --bg-navy: #071A4A;
+      --bg-cobalt: #0D2B5C;
+      --brand-royal: #1252C4;
+
+      --accent-cyan: #16CFFB;
+      --accent-aqua: #7DE6FD;
+      --accent-ice: #77FEFC;
+
+      --text-white: #F4FAFF;
+      --text-muted: #9BB8D9;
+      --text-ink: #040812;
+      --hover-white: #FFFFFF;
+
+      --accent-pink-pulse: #FF3B6B;
+      --accent-gold: #FFD60A;
+      --accent-darkhour: #1BE37A;
+
+      --font-display: 'Bai Jamjuree', 'Montserrat', system-ui, sans-serif;
+      --font-body: 'Open Sans', system-ui, sans-serif;
+
+      --clip-para-sm: polygon(7px 0%, 100% 0%, calc(100% - 7px) 100%, 0% 100%);
+      --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+      --header-h: 66px;
+    }
+
+    body.dark-hour {
+      --bg-abyss: #020E0C;
+      --bg-ocean: #051E1A;
+      --bg-navy: #072B24;
+      --bg-cobalt: #0C3B31;
+      --brand-royal: #0F6B52;
+      --accent-cyan: #1BE37A;
+      --accent-aqua: #7AF4B5;
+      --accent-ice: #B4FFE0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-abyss);
+      color: var(--text-white);
+      font-family: var(--font-body);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.4s ease;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 3px;
+    }
+
+    /* Ocean Background */
+    .ocean-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(circle at 18% 18%, var(--bg-cobalt) 0%, var(--bg-ocean) 44%, var(--bg-abyss) 100%);
+      transition: background 0.45s ease;
+    }
+
+    .ocean-shard-1 {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(140deg, rgba(18, 82, 196, 0.38) 0%, rgba(22, 207, 251, 0.08) 52%, transparent 100%);
+      clip-path: polygon(0 0, 58% 0, 32% 100%, 0 100%);
+      transition: background 0.45s ease;
+    }
+
+    body.dark-hour .ocean-shard-1 {
+      background: linear-gradient(140deg, rgba(27, 227, 122, 0.2) 0%, rgba(12, 59, 49, 0.34) 52%, transparent 100%);
+    }
+
+    .ocean-shard-2 {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(320deg, rgba(7, 26, 74, 0.72) 0%, transparent 65%);
+      clip-path: polygon(70% 0, 100% 0, 100% 100%, 46% 100%);
+    }
+
+    body.dark-hour .ocean-shard-2 {
+      background: linear-gradient(320deg, rgba(7, 43, 36, 0.78) 0%, transparent 65%);
+    }
+
+    .ocean-caustics {
+      position: absolute;
+      inset: -24px;
+      width: calc(100% + 48px);
+      height: calc(100% + 48px);
+      opacity: 0.22;
+      animation: causticDrift 14s ease-in-out infinite alternate;
+      will-change: transform;
+      transition: filter 0.45s ease;
+    }
+
+    body.dark-hour .ocean-caustics {
+      filter: hue-rotate(-38deg) saturate(1.2);
+    }
+
+    @keyframes causticDrift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-20px, 14px, 0) scale(1.03); }
+    }
+
+    /* Fixed Top HUD Bar */
+    .hud-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(3, 8, 24, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(22, 207, 251, 0.28);
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.3s ease;
+    }
+
+    .hud-header.is-scrolled {
+      background: rgba(3, 8, 24, 0.96);
+      border-bottom-color: rgba(22, 207, 251, 0.55);
+      box-shadow: 0 10px 30px rgba(3, 8, 24, 0.72);
+    }
+
+    body.dark-hour .hud-header {
+      background: rgba(2, 14, 12, 0.92);
+      border-bottom-color: rgba(27, 227, 122, 0.34);
+    }
+
+    .hud-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      background: linear-gradient(90deg, rgba(18, 82, 196, 0.58), rgba(7, 21, 48, 0.92));
+      border-left: 4px solid var(--accent-cyan);
+      padding: 7px 18px 7px 12px;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+      color: var(--text-white);
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      transition: transform 0.2s var(--ease-snap);
+    }
+
+    body.dark-hour .brand-ribbon {
+      background: linear-gradient(90deg, rgba(15, 107, 82, 0.58), rgba(5, 30, 26, 0.92));
+    }
+
+    .brand-ribbon:hover {
+      color: var(--hover-white);
+      transform: translateX(-3px);
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hud-moon-btn {
+      appearance: none;
+      width: 38px;
+      height: 36px;
+      padding: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 214, 10, 0.55);
+      background: rgba(7, 21, 48, 0.9);
+      color: var(--accent-gold);
+      clip-path: var(--clip-para-sm);
+      box-shadow: 0 0 10px rgba(255, 214, 10, 0.18);
+      transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.22s ease, color 0.18s ease;
+    }
+
+    .hud-moon-btn svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+      transition: transform 0.35s var(--ease-snap);
+    }
+
+    .hud-moon-btn:hover {
+      background: rgba(18, 82, 196, 0.85);
+      box-shadow: 0 0 14px rgba(255, 214, 10, 0.38);
+    }
+
+    .hud-moon-btn[aria-pressed="true"] {
+      background: rgba(27, 227, 122, 0.18);
+      border-color: var(--accent-darkhour);
+      color: var(--accent-darkhour);
+      box-shadow: 0 0 16px rgba(27, 227, 122, 0.55), inset 0 0 10px rgba(27, 227, 122, 0.25);
+    }
+
+    .hud-moon-btn[aria-pressed="true"] svg {
+      transform: rotate(-18deg) scale(1.08);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      background: var(--accent-cyan);
+      color: var(--text-ink);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      font-style: italic;
+      padding: 8px 18px;
+      clip-path: var(--clip-para-sm);
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-snap), background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--hover-white);
+      color: var(--text-ink);
+      transform: translateX(3px);
+      box-shadow: -4px 4px 0 var(--accent-pink-pulse);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: 1px solid rgba(125, 230, 253, 0.5);
+      background: rgba(7, 21, 48, 0.86);
+      color: var(--text-white);
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      font-style: italic;
+      padding: 7px 14px;
+      clip-path: var(--clip-para-sm);
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-snap), background 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--hover-white);
+      color: var(--text-ink);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================================
+       2. PDF DOCUMENT VIEWER STAGE & WHITE PAPER SHEETS (EXACT PDF FORMAT)
+       ========================================================================= */
+    .cv-stage {
+      position: relative;
+      z-index: 5;
+      padding: calc(var(--header-h) + 28px) 16px 64px;
+    }
+
+    .pdf-stack {
+      max-width: 816px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .pdf-page {
+      width: 100%;
+      background: #ffffff;
+      color: #000000;
+      font-family: 'Times New Roman', Times, Georgia, serif;
+      font-size: 13.5px;
+      line-height: 1.42;
+      padding: 54px 62px 58px;
+      border-radius: 2px;
+      box-shadow: 0 22px 58px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(255, 255, 255, 0.14);
+      position: relative;
+    }
+
+    .pdf-page-tag {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      font-family: var(--font-body);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      user-select: none;
+    }
+
+    .pdf-page a {
+      color: #1155cc;
+      text-decoration: underline;
+    }
+
+    .pdf-page a:hover {
+      color: #0b3b91;
+    }
+
+    /* PDF Header */
+    .pdf-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .pdf-header h1 {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #000000;
+      margin-bottom: 4px;
+    }
+
+    .pdf-header p {
+      font-size: 13px;
+      color: #000000;
+      line-height: 1.45;
+    }
+
+    .pdf-header .pipe {
+      margin: 0 4px;
+      color: #333333;
+    }
+
+    .pdf-header .plain-mail {
+      color: #000000;
+      text-decoration: none;
+    }
+
+    .pdf-header .plain-mail:hover {
+      text-decoration: underline;
+      color: #1155cc;
+    }
+
+    /* PDF Section Heading */
+    .pdf-section {
+      margin-top: 14px;
+    }
+
+    .pdf-section:first-of-type {
+      margin-top: 8px;
+    }
+
+    .pdf-section h2 {
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #000000;
+      border-bottom: 1.2px solid #000000;
+      padding-bottom: 2px;
+      margin-bottom: 7px;
+    }
+
+    .pdf-summary {
+      text-align: left;
+      font-size: 13.3px;
+      line-height: 1.44;
+    }
+
+    /* PDF Technical Skills */
+    .pdf-skills p {
+      margin-bottom: 2px;
+      font-size: 13.3px;
+    }
+
+    .pdf-skills strong {
+      font-weight: 700;
+    }
+
+    /* PDF Entries (Education, Experience, Projects) */
+    .pdf-entry {
+      margin-bottom: 10px;
+      break-inside: avoid;
+    }
+
+    .pdf-entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .pdf-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pdf-row strong {
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .pdf-row em {
+      font-style: italic;
+      font-size: 13.3px;
+    }
+
+    .pdf-row span {
+      white-space: nowrap;
+      font-size: 13.3px;
+    }
+
+    .pdf-link-row {
+      margin-top: 1px;
+      margin-bottom: 2px;
+      font-size: 13px;
+      word-break: break-all;
+    }
+
+    .pdf-bullets {
+      padding-left: 20px;
+      margin-top: 3px;
+    }
+
+    .pdf-bullets li {
+      margin-bottom: 3px;
+      font-size: 13.3px;
+      line-height: 1.42;
+    }
+
+    .pdf-bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Footer */
+    .p3-footer {
+      position: relative;
+      z-index: 5;
+      background: rgba(3, 8, 24, 0.92);
+      border-top: 1px solid rgba(22, 207, 251, 0.24);
+      padding: 22px 20px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    body.dark-hour .p3-footer {
+      background: rgba(2, 14, 12, 0.92);
+      border-top-color: rgba(27, 227, 122, 0.28);
+    }
+
+    /* =========================================================================
+       3. RESPONSIF MOBILE
+       ========================================================================= */
+    @media (max-width: 720px) {
+      .hud-inner {
+        padding: 8px 12px;
+      }
+
+      .brand-ribbon {
+        font-size: 12px;
+        padding: 6px 13px 6px 10px;
+      }
+
+      .btn-secondary .btn-label {
+        display: none;
+      }
+
+      .cv-stage {
+        padding: calc(var(--header-h) + 16px) 10px 44px;
+      }
+
+      .pdf-page {
+        padding: 30px 20px 32px;
+        font-size: 13px;
+      }
+
+      .pdf-header h1 {
+        font-size: 18px;
+      }
+
+      .pdf-row span {
+        white-space: normal;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ocean-caustics {
+        animation: none !important;
+      }
+    }
+
+    /* =========================================================================
+       4. PRINT A4 EXACT TWO-PAGE PDF OUTPUT
+       ========================================================================= */
+    @page {
+      size: A4;
+      margin: 14mm 15mm;
+    }
+
+    @media print {
+      body,
+      body.dark-hour {
+        background: #ffffff !important;
+      }
+
+      .ocean-bg,
+      .hud-header,
+      .p3-footer,
+      .pdf-page-tag {
+        display: none !important;
+      }
+
+      .cv-stage {
+        padding: 0 !important;
+      }
+
+      .pdf-stack {
+        max-width: none;
+        gap: 0;
+      }
+
+      .pdf-page {
+        padding: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        font-size: 10pt;
+        line-height: 1.36;
+      }
+
+      .pdf-page:first-child {
+        break-after: page;
+      }
+
+      .pdf-row {
+        flex-wrap: nowrap;
+      }
+
+      .pdf-row span {
+        white-space: nowrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ocean-bg" aria-hidden="true">
+    <div class="ocean-shard-1"></div>
+    <div class="ocean-shard-2"></div>
+    <svg class="ocean-caustics" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="causticGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#16CFFB" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#1252C4" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path d="M0,180 Q360,70 720,190 T1440,140 L1440,0 L0,0 Z" fill="url(#causticGrad)" />
+      <path d="M0,710 Q400,600 800,720 T1440,660 L1440,900 L0,900 Z" fill="url(#causticGrad)" opacity="0.65" />
+      <circle cx="240" cy="280" r="110" fill="none" stroke="#7DE6FD" stroke-width="1.2" stroke-opacity="0.28" />
+      <circle cx="1180" cy="640" r="140" fill="none" stroke="#77FEFC" stroke-width="1.1" stroke-opacity="0.2" />
+    </svg>
+  </div>
+
+  <!-- Top HUD Bar -->
+  <header class="hud-header" id="hudHeader">
+    <div class="hud-inner">
+      <a class="brand-ribbon" href="index.html">
+        <span aria-hidden="true">←</span>
+        <span>BACK TO PORTFOLIO</span>
+      </a>
+
+      <div class="hud-actions">
+        <button type="button" class="hud-moon-btn" id="btnDarkHour" aria-pressed="false" aria-label="Toggle Dark Hour Mode" title="Dark Hour Mode">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+          </svg>
+        </button>
+        <button type="button" class="btn-secondary" id="btnPrintCv" title="Print CV (A4)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect x="6" y="14" width="12" height="8" />
+          </svg>
+          <span class="btn-label">Print</span>
+        </button>
+        <a class="btn-primary" href="document/CV_RadityaAdhirajasa_en_DE.pdf" download>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span>Download CV (PDF)</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="cv-stage">
+    <div class="pdf-stack">
+      <!-- PAGE 1 (Matches document/CV_RadityaAdhirajasa_en_DE.pdf Page 1) -->
+      <article class="pdf-page" aria-label="CV Page 1">
+        <span class="pdf-page-tag" aria-hidden="true">PAGE 1 / 2</span>
+
+        <header class="pdf-header">
+          <h1>MUHAMMAD RADITYA ADHIRAJASA</h1>
+          <p>
+            Bandar Lampung, Indonesia<span class="pipe">|</span>Open to relocation<span class="pipe">|</span>(+62) 895-1414-5881<span class="pipe">|</span><a class="plain-mail" href="mailto:radityaadhirajasaa@gmail.com">radityaadhirajasaa@gmail.com</a>
+          </p>
+          <p>
+            <a href="https://www.linkedin.com/in/muhammad-raditya-adhirajasa/" target="_blank" rel="noopener noreferrer">linkedin.com/in/muhammad-raditya-adhirajasa</a><span class="pipe">|</span><a href="https://github.com/MRadityaAdhirajasa" target="_blank" rel="noopener noreferrer">github.com/MRadityaAdhirajasa</a>
+          </p>
+        </header>
+
+        <section class="pdf-section">
+          <h2>SUMMARY</h2>
+          <p class="pdf-summary">
+            Computer Science graduate with data internships at Telkom Indonesia and BPS RI, most recently building SQL data models and ingestion pipelines at Telkom. Personal projects add end-to-end batch and ELT pipelines on Databricks built with PySpark, dbt, and Apache Airflow, covering CDC ingestion, medallion layers, and star schemas with SCD Type 2 dimensions. Seeking a Data Engineer role focused on building reliable pipelines and data models for analytics.
+          </p>
+        </section>
+
+        <section class="pdf-section">
+          <h2>TECHNICAL SKILLS</h2>
+          <div class="pdf-skills">
+            <p><strong>Languages:</strong> Python, SQL</p>
+            <p><strong>Orchestration &amp; Processing:</strong> Apache Airflow, PySpark, Databricks, Delta Lake</p>
+            <p><strong>Transformation &amp; Modeling:</strong> dbt, dimensional modeling, medallion architecture, ERD design</p>
+            <p><strong>Databases &amp; DevOps:</strong> PostgreSQL, Supabase, Docker, Git</p>
+            <p><strong>Cloud &amp; AI Data:</strong> Google Cloud Platform, Vertex AI, RAG, Qdrant, Langfuse</p>
+            <p><strong>Analytics &amp; BI:</strong> Power BI, Tableau, Looker Studio, Pandas, NumPy</p>
+            <p><strong>Spoken Languages:</strong> Indonesian (native), English (conversation), Japanese (JLPT N3)</p>
+          </div>
+        </section>
+
+        <section class="pdf-section">
+          <h2>EDUCATION</h2>
+          <div class="pdf-entry">
+            <div class="pdf-row">
+              <strong>University of Lampung</strong>
+              <span>Bandar Lampung, Indonesia</span>
+            </div>
+            <div class="pdf-row">
+              <em>Bachelor of Computer Science | GPA: 3.60 / 4.00</em>
+              <span>2021 – 2025</span>
+            </div>
+            <ul class="pdf-bullets">
+              <li>Thesis: <em>Implementation of a CRNN with BiLSTM for Speech Emotion Recognition</em>. Relevant coursework: Database Systems, Data Structures, Machine Learning, Artificial Intelligence.</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="pdf-section">
+          <h2>EXPERIENCE</h2>
+
+          <div class="pdf-entry">
+            <div class="pdf-row">
+              <strong>Telkom Indonesia</strong>
+              <span>Jakarta, Indonesia</span>
+            </div>
+            <div class="pdf-row">
+              <em>Data Science Intern</em>
+              <span>December 2025 – June 2026</span>
+            </div>
+            <ul class="pdf-bullets">
+              <li>Modeled the BKPM enterprise registry end-to-end, authoring an ERD across 18 entities and writing SQL cleaning and ingestion pipelines that eliminated duplicate and inconsistent records blocking downstream analytics.</li>
+              <li>Engineered a Retrieval-Augmented Generation pipeline on Vertex AI (GCP) to automate first-line OSS BKPM licensing support, owning the ingestion, chunking, and retrieval layers over 50 scraped pages and FAQ records and lifting answer accuracy from 61% to 88% on a 50-question internal evaluation set.</li>
+              <li>Instrumented pipelines with Langfuse and published Looker Studio dashboards that converted raw evaluation traces into per-release quality metrics stakeholders could read without engineering support.</li>
+              <li>Designed and executed an LLM-as-a-Judge evaluation framework for Sekretariat Negara, scoring outputs on 5 criteria across 60 test prompts to catch grounding and alignment failures before release to a government-facing application.</li>
+            </ul>
+          </div>
+
+          <div class="pdf-entry">
+            <div class="pdf-row">
+              <strong>Badan Pusat Statistik RI (Statistics Indonesia)</strong>
+              <span>Jakarta, Indonesia</span>
+            </div>
+            <div class="pdf-row">
+              <em>Data Science Intern</em>
+              <span>June 2024 – August 2024</span>
+            </div>
+            <ul class="pdf-bullets">
+              <li>Built reproducible Python pipelines (Pandas, NumPy) for national socio-economic survey data, applying feature engineering and dimensionality reduction across 300,000 household records and 32 high-cardinality demographic variables.</li>
+              <li>Developed a K-Means segmentation model to automate social-aid targeting, resolving households into 3 actionable clusters by asset ownership and dependency ratio.</li>
+            </ul>
+          </div>
+
+          <div class="pdf-entry">
+            <div class="pdf-row">
+              <strong>University of Lampung</strong>
+              <span>Bandar Lampung, Indonesia</span>
+            </div>
+            <div class="pdf-row">
+              <em>Teaching Assistant: Artificial Intelligence, Declarative Programming, Computer Networks</em>
+              <span>August 2023 – June 2024</span>
+            </div>
+            <ul class="pdf-bullets">
+              <li>Taught hands-on lab sessions to 100+ students across three semesters, converting machine learning, logic programming, and networking theory into runnable Python implementations.</li>
+              <li>Authored the Python curriculum for the Artificial Intelligence course, building custom datasets and reproducible Scikit-learn and TensorFlow templates that were adopted as the primary lab material for subsequent cohorts.</li>
+            </ul>
+          </div>
+        </section>
+      </article>
+
+      <!-- PAGE 2 (Matches document/CV_RadityaAdhirajasa_en_DE.pdf Page 2) -->
+      <article class="pdf-page" aria-label="CV Page 2">
+        <span class="pdf-page-tag" aria-hidden="true">PAGE 2 / 2</span>
+
+        <section class="pdf-section" style="margin-top:0;">
+          <h2>PROJECTS</h2>
+
+          <div class="pdf-entry">
+            <div class="pdf-row">
+              <strong>E-commerce Batch Data Pipeline | PySpark, dbt, Apache Airflow, Databricks</strong>
+              <span>November 2026</span>
+            </div>
+            <p class="pdf-link-row">
+              <a href="https://github.com/MRadityaAdhirajasa/ecommerce-de-pipeline" target="_blank" rel="noopener noreferrer">github.com/MRadityaAdhirajasa/ecommerce-de-pipeline</a>
+            </p>
+            <ul class="pdf-bullets">
+              <li>Built a daily batch pipeline that turns raw e-commerce event data into analytics-ready tables on Databricks, using PySpark to clean it into bronze and silver Delta tables and dbt to build the product dimension and incremental fact and mart tables behind a Power BI report.</li>
+              <li>Orchestrated the pipeline with Apache Airflow on Docker Compose, simulating daily data arrival through a backfill and failing a run when the input file is missing, the upload is incomplete, or a layer comes out empty.</li>
+              <li>Made the pipeline idempotent through partition-level overwrites in Delta Lake and incremental merges in dbt, so rerunning a date replaces its data instead of duplicating it, confirmed by a full end-to-end rerun.</li>
+              <li>Ran dbt tests on every build covering keys, grains, accepted values, relationships, and non-negative revenue, and kept raw-data issues visible: duplicates dropped, zero prices excluded from revenue, and purchases without a cart event tracked as a daily metric instead of hidden.</li>
+            </ul>
+          </div>
+
+          <div class="pdf-entry">
+            <div class="pdf-row">
+              <strong>Walmart Retail Data Pipeline | dbt, Apache Airflow, Databricks, Supabase</strong>
+              <span>October 2026</span>
+            </div>
+            <p class="pdf-link-row">
+              <a href="https://github.com/MRadityaAdhirajasa/walmart_data_engineer_project" target="_blank" rel="noopener noreferrer">github.com/MRadityaAdhirajasa/walmart_data_engineer_project</a>
+            </p>
+            <ul class="pdf-bullets">
+              <li>Built an ELT pipeline that moves operational retail data (orders, customers, products, stores, and employees) from Supabase into Databricks, ingesting it via CDC into bronze and loading it incrementally into silver with dbt.</li>
+              <li>Joined the source tables into a One-Big Table for business use and modeled the gold layer as a star schema with SCD Type 2 dimensions built with dbt snapshots, so dimension changes are kept as history instead of overwritten.</li>
+              <li>Orchestrated the full run with Apache Airflow (CeleryExecutor, Redis, Docker Compose), triggering the CDC job through the Databricks SDK and halting before any transformation if ingestion fails, with dbt tests between layers so bad data stops before it reaches gold.</li>
+            </ul>
+          </div>
+
+          <div class="pdf-entry">
+            <div class="pdf-row">
+              <strong>Card Portfolio Leakage Analysis | PostgreSQL, Docker, Power BI (DAX)</strong>
+              <span>September 2026</span>
+            </div>
+            <p class="pdf-link-row">
+              <a href="https://github.com/MRadityaAdhirajasa/data-analyst-portfolio/tree/main/finansial-transaction-analytics" target="_blank" rel="noopener noreferrer">github.com/MRadityaAdhirajasa/data-analyst-portfolio</a>
+            </p>
+            <ul class="pdf-bullets">
+              <li>Modeled 13.3M card transactions (2010-2019) into a star schema on PostgreSQL running in Docker, loading 22.2M rows in 29 seconds and running the full SQL pipeline in under two minutes, with a bridge table for transactions declined for several reasons at once.</li>
+              <li>Kept all business logic in SQL so every consumer reads the same definitions, and withheld channel-level fraud comparisons after finding fraud labels covered only 67% of rows and the labeling regime changed in 2017.</li>
+            </ul>
+          </div>
+
+          <div class="pdf-entry">
+            <div class="pdf-row">
+              <strong>Agentic RAG for Indonesian Regulatory Documents | LangGraph, Qdrant, FastAPI</strong>
+              <span>September 2026</span>
+            </div>
+            <p class="pdf-link-row">
+              <a href="https://github.com/MRadityaAdhirajasa/agentic-rag-regdocs" target="_blank" rel="noopener noreferrer">github.com/MRadityaAdhirajasa/agentic-rag-regdocs</a>
+            </p>
+            <ul class="pdf-bullets">
+              <li>Chunked PP 28/2025 by legal article rather than by character count so chunk boundaries match citation boundaries, producing 829 chunks indexed as dense and sparse vectors in Qdrant for hybrid retrieval (RRF fusion plus cross-encoder reranking) that reached recall@10 of 0.73 on a 30-question golden set.</li>
+              <li>Gated every pull request on a retrieval evaluation that blocks any metric regression beyond 5%, designed to run without API keys or quota by freezing the corpus and falling back to sparse-only search.</li>
+              <li>Proved graceful degradation by emptying both API keys and rebuilding the containers, with the service still returning HTTP 200 and ranking the correct article first without any embedding model available.</li>
+            </ul>
+          </div>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="p3-footer">
+    © Muhammad Raditya Adhirajasa · Bandar Lampung, Indonesia (open to relocation)
+  </footer>
+
+  <script src="persona-shared.js"></script>
+  <script>
+    const hudHeader = document.getElementById('hudHeader');
+    const btnPrintCv = document.getElementById('btnPrintCv');
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        const y = window.scrollY || document.documentElement.scrollTop;
+        if (hudHeader) hudHeader.classList.toggle('is-scrolled', y > 16);
+      },
+      { passive: true }
+    );
+
+    if (btnPrintCv) {
+      btnPrintCv.addEventListener('click', () => window.print());
+    }
+
+    if (typeof initPersonaShared === 'function') {
+      initPersonaShared();
+    }
+  </script>
+</body>
+</html>

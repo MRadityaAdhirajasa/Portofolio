@@ -1,396 +1,2879 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Raditya Adhirajasa — Data Portfolio</title>
-    <meta name="description" content="Portfolio of Muhammad Raditya Adhirajasa: data engineering, data science, and AI/ML projects.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        :root {
-            --blue: #1d4ed8;
-            --blue-dark: #1e3a8a;
-            --blue-soft: #eff4ff;
-            --blue-line: #c7d7fe;
-            --ink: #0f172a;
-            --muted: #475569;
-            --line: #e2e8f0;
-            --bg: #ffffff;
-            --bg-alt: #f8fafc;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Raditya Adhirajasa // Persona 3 Reload Portfolio</title>
+  <meta name="description" content="Portfolio of Muhammad Raditya Adhirajasa: data engineering, data science, and AI/ML projects." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Tipografi Web Gratis Legal: Bai Jamjuree & Montserrat (Display/HUD) + Open Sans & Arsenal (Body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Arsenal:ital,wght@0,400;0,700;1,400&family=Bai+Jamjuree:ital,wght@0,600;0,700;1,600;1,700&family=Montserrat:ital,wght@0,800;0,900;1,800;1,900&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & PALET WARNA (TERAUDIT WCAG 2.1 AA/AAA)
+       ========================================================================= */
+    :root {
+      --bg-abyss: #030818;
+      --bg-ocean: #071530;
+      --bg-navy: #071A4A;
+      --bg-cobalt: #0D2B5C;
+      --brand-royal: #1252C4;
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
+      --accent-cyan: #16CFFB;
+      --accent-aqua: #7DE6FD;
+      --accent-ice: #77FEFC;
 
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            line-height: 1.65;
-            color: var(--ink);
-            background: var(--bg);
-        }
+      --text-white: #F4FAFF;
+      --text-muted: #9BB8D9;
+      --text-ink: #040812;
+      --hover-white: #FFFFFF;
 
-        a { color: var(--blue); }
-        .wrap { max-width: 1080px; margin: 0 auto; padding: 0 1.5rem; }
+      --accent-crimson: #C9102B;    /* Kontras kuat di atas #FFFFFF */
+      --accent-pink-pulse: #FF3B6B; /* Bayangan poligon pulsa dekoratif */
+      --accent-gold: #FFD60A;       /* Lencana & aksen bulan */
+      --accent-darkhour: #1BE37A;   /* Status online & tema Dark Hour */
 
-        /* Navbar */
-        nav {
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(8px);
-            border-bottom: 1px solid var(--line);
-        }
-        .nav-container { display: flex; justify-content: space-between; align-items: center; height: 60px; }
-        .logo { font-weight: 700; color: var(--blue); text-decoration: none; letter-spacing: -0.3px; }
-        .nav-links { display: flex; list-style: none; gap: 2rem; }
-        .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.92rem; font-weight: 500; }
-        .nav-links a:hover { color: var(--blue); }
-        .hamburger { display: none; background: none; border: 0; font-size: 1.25rem; color: var(--blue); cursor: pointer; padding: 0.4rem; }
+      --font-display: 'Bai Jamjuree', 'Montserrat', system-ui, sans-serif;
+      --font-body: 'Open Sans', 'Arsenal', system-ui, sans-serif;
 
-        /* Sections */
-        section { padding: 4.5rem 0; scroll-margin-top: 60px; }
-        section.alt { background: var(--bg-alt); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-        .section-title { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.4px; margin-bottom: 2rem; }
-        .section-title::after { content: ''; display: block; width: 36px; height: 3px; background: var(--blue); border-radius: 2px; margin-top: 0.6rem; }
+      /* Geometri Sudut Persona (clip-path = 0px horizontal bleed) */
+      --clip-para: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+      --clip-para-sm: polygon(7px 0%, 100% 0%, calc(100% - 7px) 100%, 0% 100%);
+      --clip-corner: polygon(14px 0%, 100% 0%, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0% 100%, 0% 14px);
+      --clip-corner-sm: polygon(10px 0%, 100% 0%, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0% 100%, 0% 10px);
 
-        /* Hero */
-        #summary { padding: 4.5rem 0 5rem; }
-        .hero { display: grid; grid-template-columns: 220px 1fr; gap: 3.5rem; align-items: center; }
-        .hero img { width: 220px; height: 220px; border-radius: 50%; object-fit: cover; border: 4px solid var(--blue-soft); outline: 1px solid var(--blue-line); }
-        .eyebrow { color: var(--blue); font-weight: 600; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.6rem; }
-        .hero h1 { font-size: 2.4rem; line-height: 1.15; letter-spacing: -0.8px; margin-bottom: 1rem; }
-        .hero p.lead { color: var(--muted); font-size: 1.02rem; max-width: 62ch; margin-bottom: 1.8rem; }
-        .connect { display: flex; align-items: center; flex-wrap: wrap; gap: 0.7rem; }
-        .btn {
-            display: inline-flex; align-items: center; gap: 0.55rem;
-            padding: 0.65rem 1.3rem; border-radius: 8px;
-            background: var(--blue); color: #fff; border: 1px solid var(--blue);
-            font: inherit; font-weight: 600; font-size: 0.95rem; text-decoration: none; cursor: pointer;
-            transition: background 0.15s;
-        }
-        .btn:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
-        .icon-link {
-            display: inline-flex; align-items: center; justify-content: center;
-            width: 42px; height: 42px; border-radius: 8px;
-            border: 1px solid var(--line); color: var(--blue); text-decoration: none; font-size: 1.05rem;
-            transition: background 0.15s, border-color 0.15s;
-        }
-        .icon-link:hover { background: var(--blue-soft); border-color: var(--blue-line); }
+      --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+      --header-h: 68px;
+    }
 
-        /* Entries (education + experience) */
-        .entry { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 1.6rem 1.8rem; }
-        .entry + .entry { margin-top: 1rem; }
-        .entry-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.3rem 1rem; }
-        .entry h3 { font-size: 1.1rem; }
-        .entry .when { color: var(--blue); font-size: 0.88rem; font-weight: 600; white-space: nowrap; }
-        .entry .sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.9rem; }
-        .entry .label { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.4rem; }
-        .entry ul { padding-left: 1.1rem; color: var(--muted); font-size: 0.95rem; }
-        .entry li { margin-bottom: 0.45rem; }
-        .entry li::marker { color: var(--blue); }
+    /* Dark Hour Mode (diaktifkan lewat tombol simbol bulan) */
+    body.dark-hour {
+      --bg-abyss: #020E0C;
+      --bg-ocean: #051E1A;
+      --bg-navy: #072B24;
+      --bg-cobalt: #0C3B31;
+      --brand-royal: #0F6B52;
+      --accent-cyan: #1BE37A;
+      --accent-aqua: #7AF4B5;
+      --accent-ice: #B4FFE0;
+    }
 
-        /* Skills */
-        .hint { color: var(--muted); font-size: 0.92rem; margin: -1rem 0 1.5rem; }
-        .skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; align-items: start; }
-        .skills details { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; transition: border-color 0.15s; }
-        .skills details:hover, .skills details[open] { border-color: var(--blue); }
-        .skills summary {
-            list-style: none; cursor: pointer;
-            display: flex; align-items: center; gap: 0.8rem;
-            padding: 0.95rem 1.1rem; font-weight: 600;
-        }
-        .skills summary::-webkit-details-marker { display: none; }
-        .skills summary .ico { color: var(--blue); width: 1.2rem; text-align: center; }
-        .skills summary .chev {
-            margin-left: auto; width: 26px; height: 26px; border-radius: 50%;
-            display: inline-flex; align-items: center; justify-content: center;
-            background: var(--blue-soft); color: var(--blue); font-size: 0.7rem;
-            transition: transform 0.2s;
-        }
-        .skills details[open] .chev { transform: rotate(180deg); background: var(--blue); color: #fff; }
-        .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-        .skills .chips { padding: 0 1.1rem 1.1rem; }
-        .chip { background: var(--blue-soft); color: var(--blue-dark); border-radius: 6px; padding: 0.2rem 0.6rem; font-size: 0.82rem; font-weight: 500; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* Projects */
-        .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.8rem; }
-        .filter {
-            padding: 0.45rem 1rem; border-radius: 999px; border: 1px solid var(--line);
-            background: var(--bg); color: var(--muted); font: inherit; font-size: 0.9rem; font-weight: 600; cursor: pointer;
-        }
-        .filter:hover { border-color: var(--blue); color: var(--blue); }
-        .filter.active { background: var(--blue); border-color: var(--blue); color: #fff; }
-        .filter .count { opacity: 0.7; font-weight: 500; margin-left: 0.25rem; }
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 20px);
+      overflow-x: clip;
+    }
 
-        .projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.4rem; }
-        .card { position: relative; display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; transition: border-color 0.15s; cursor: pointer; }
-        .card.is-featured { border-color: var(--blue-line); }
-        .card:hover { border-color: var(--blue); }
-        .card:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
-        .thumb { aspect-ratio: 16 / 9; background: var(--blue-soft); border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--blue-line); font-size: 2rem; }
-        .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
-        .thumb img.contain { object-fit: contain; object-position: center; background: #fff; }
-        .card-body { padding: 1.15rem 1.3rem 1.25rem; display: flex; flex-direction: column; flex: 1; }
-        .meta { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.78rem; font-weight: 600; color: var(--blue); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.45rem; }
-        .meta-left { display: inline-flex; align-items: center; gap: 0.45rem; flex-wrap: wrap; }
-        .badge-featured { display: inline-flex; align-items: center; gap: 0.25rem; background: #fef3c7; color: #92400e; padding: 0.1rem 0.48rem; border-radius: 999px; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.03em; }
-        .badge-featured i { font-size: 0.6rem; color: #d97706; }
-        .meta .date { color: var(--muted); text-transform: none; letter-spacing: 0; white-space: nowrap; }
-        .card h3 { font-size: 1.05rem; line-height: 1.35; margin-bottom: 0.45rem; }
-        .card-link { color: inherit; text-decoration: none; transition: color 0.15s; }
-        .card-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
-        .card-link:focus-visible { outline: none; }
-        .card:hover .card-link { color: var(--blue); }
-        .card p.tagline { color: var(--muted); font-size: 0.9rem; line-height: 1.5; margin-bottom: 0.9rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        .card .chips { margin-bottom: 1rem; }
-        .card-foot { margin-top: auto; padding-top: 0.75rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; }
-        .links { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.9rem; }
-        .links a { font-size: 0.86rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; }
-        .links a:hover { text-decoration: underline; }
-        .card-cta { font-size: 0.84rem; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; transition: color 0.15s; }
-        .card-cta i { font-size: 0.75rem; transition: transform 0.15s; }
-        .card:hover .card-cta { color: var(--blue); }
-        .card:hover .card-cta i { transform: translateX(3px); }
+    body {
+      width: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-abyss);
+      color: var(--text-white);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.4s ease;
+    }
 
-        /* Motion: one entrance on load, a gentle rise as things scroll into view, small hover lifts */
-        @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-        .hero > * { animation: rise 0.6s ease both; }
-        .hero > *:nth-child(2) { animation-delay: 0.12s; }
-        .reveal { opacity: 0; transform: translateY(16px); transition: opacity 0.55s ease, transform 0.55s ease, border-color 0.15s, box-shadow 0.2s; }
-        .reveal.in { opacity: 1; transform: none; }
-        .section-title::after { width: 0; transition: width 0.6s ease 0.2s; }
-        .section-title.in::after { width: 36px; }
-        .card.in:hover { transform: translateY(-4px); box-shadow: 0 10px 24px rgba(29, 78, 216, 0.10); }
-        .thumb img { transition: transform 0.4s ease; }
-        .card:hover .thumb img { transform: scale(1.03); }
-        .thumb { overflow: hidden; }
-        .btn, .icon-link { transition: background 0.15s, border-color 0.15s, transform 0.15s; }
-        .btn:hover, .icon-link:hover { transform: translateY(-2px); }
-        .skills details[open] .chips { animation: rise 0.25s ease both; }
-        @media (prefers-reduced-motion: reduce) {
-            html { scroll-behavior: auto; }
-            *, *::before, *::after { animation: none !important; transition: none !important; }
-            .reveal { opacity: 1; transform: none; }
-            .section-title::after { width: 36px; }
-        }
+    :focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 3px;
+    }
 
-        footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); font-size: 0.88rem; text-align: center; }
+    /* =========================================================================
+       2. LATAR LAUT DALAM & RIAK CAUSTICS TETAP
+       ========================================================================= */
+    .ocean-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: radial-gradient(circle at 18% 18%, var(--bg-cobalt) 0%, var(--bg-ocean) 44%, var(--bg-abyss) 100%);
+      transition: background 0.45s ease;
+    }
 
-        @media (max-width: 768px) {
-            .hamburger { display: block; }
-            .nav-links {
-                display: none; position: absolute; top: 60px; left: 0; right: 0;
-                flex-direction: column; gap: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 0.5rem 1.5rem 1rem;
-            }
-            .nav-links.active { display: flex; }
-            .nav-links a { display: block; padding: 0.6rem 0; }
-            section { padding: 3.2rem 0; }
-            #summary { padding: 2.5rem 0 3.2rem; }
-            .hero { grid-template-columns: 1fr; gap: 1.8rem; }
-            .hero img { width: 150px; height: 150px; }
-            .hero h1 { font-size: 1.85rem; }
-            .skills { grid-template-columns: 1fr; }
-            .entry { padding: 1.3rem; }
-        }
-    </style>
+    .ocean-shard-1 {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(140deg, rgba(18, 82, 196, 0.38) 0%, rgba(22, 207, 251, 0.08) 52%, transparent 100%);
+      clip-path: polygon(0 0, 58% 0, 32% 100%, 0 100%);
+      transition: background 0.45s ease;
+    }
+
+    body.dark-hour .ocean-shard-1 {
+      background: linear-gradient(140deg, rgba(27, 227, 122, 0.2) 0%, rgba(12, 59, 49, 0.34) 52%, transparent 100%);
+    }
+
+    .ocean-shard-2 {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(320deg, rgba(7, 26, 74, 0.72) 0%, transparent 65%);
+      clip-path: polygon(70% 0, 100% 0, 100% 100%, 46% 100%);
+    }
+
+    body.dark-hour .ocean-shard-2 {
+      background: linear-gradient(320deg, rgba(7, 43, 36, 0.78) 0%, transparent 65%);
+    }
+
+    .ocean-caustics {
+      position: absolute;
+      inset: -24px;
+      width: calc(100% + 48px);
+      height: calc(100% + 48px);
+      opacity: 0.25;
+      animation: causticDrift 14s ease-in-out infinite alternate;
+      will-change: transform;
+      transition: filter 0.45s ease;
+    }
+
+    body.dark-hour .ocean-caustics {
+      filter: hue-rotate(-38deg) saturate(1.2);
+    }
+
+    @keyframes causticDrift {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(-20px, 14px, 0) scale(1.03); }
+    }
+
+    /* =========================================================================
+       3. FIXED TOP HUD NAVIGATION BAR (SELALU MENGIKUTI SAAT SCROLL)
+       ========================================================================= */
+    .hud-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      width: 100%;
+      background: rgba(3, 8, 24, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(22, 207, 251, 0.28);
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.3s ease;
+    }
+
+    .hud-header.is-scrolled {
+      background: rgba(3, 8, 24, 0.96);
+      border-bottom-color: rgba(22, 207, 251, 0.55);
+      box-shadow: 0 10px 30px rgba(3, 8, 24, 0.72);
+    }
+
+    body.dark-hour .hud-header {
+      background: rgba(2, 14, 12, 0.92);
+      border-bottom-color: rgba(27, 227, 122, 0.34);
+    }
+
+    body.dark-hour .hud-header.is-scrolled {
+      background: rgba(2, 14, 12, 0.97);
+      border-bottom-color: rgba(27, 227, 122, 0.58);
+    }
+
+    .hud-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* Kiri: Brand Ribbon Miring + Mobile Avatar */
+    .brand-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      background: linear-gradient(90deg, rgba(18, 82, 196, 0.58), rgba(7, 21, 48, 0.92));
+      border-left: 4px solid var(--accent-cyan);
+      padding: 6px 18px 6px 12px;
+      clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+      flex-shrink: 0;
+      transition: transform 0.2s var(--ease-snap);
+    }
+
+    body.dark-hour .brand-ribbon {
+      background: linear-gradient(90deg, rgba(15, 107, 82, 0.58), rgba(5, 30, 26, 0.92));
+    }
+
+    .brand-ribbon:hover {
+      transform: translateX(3px);
+    }
+
+    .brand-mobile-avatar {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-cyan);
+      overflow: hidden;
+      background: var(--bg-cobalt);
+      flex-shrink: 0;
+    }
+
+    .brand-mobile-avatar img,
+    .brand-mobile-avatar svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 34%;
+      display: block;
+    }
+
+    .brand-mobile-avatar img {
+      transform: scale(1.55);
+      transform-origin: 50% 35%;
+    }
+
+    .brand-title {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.05em;
+      color: var(--text-white);
+      line-height: 1.15;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 11px;
+      color: var(--accent-aqua);
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    /* Tengah: Navigasi Scroll-Spy dengan Dual-Layer White + Pulsing Pink */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      list-style: none;
+    }
+
+    .nav-item {
+      position: relative;
+    }
+
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      padding: 7px 13px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: color 0.18s ease, transform 0.2s var(--ease-snap);
+      z-index: 2;
+    }
+
+    .nav-link .nav-num {
+      font-size: 10.5px;
+      color: var(--accent-aqua);
+      transition: color 0.18s ease;
+    }
+
+    .nav-link .nav-txt {
+      font-size: 13px;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-link::before,
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.22s var(--ease-snap);
+    }
+
+    .nav-link::before {
+      z-index: -2;
+      background: var(--accent-pink-pulse);
+      clip-path: polygon(6% 10%, 100% 0%, 94% 96%, 0% 90%);
+      transform: translate(4px, 4px) scale(0.96);
+    }
+
+    .nav-link::after {
+      z-index: -1;
+      background: var(--hover-white);
+      clip-path: polygon(4% 4%, 98% 0%, 94% 100%, 0% 94%);
+      transform: scale(0.96);
+    }
+
+    .nav-link:hover,
+    .nav-link.is-active {
+      color: var(--text-ink);
+      transform: translateY(-1px);
+    }
+
+    .nav-link:hover .nav-num,
+    .nav-link.is-active .nav-num {
+      color: var(--accent-crimson);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.is-active::after {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .nav-link:hover::before,
+    .nav-link.is-active::before {
+      opacity: 0.9;
+      animation: pinkNavPulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pinkNavPulse {
+      0%, 100% { transform: translate(4px, 4px) scale(1); opacity: 0.85; }
+      50% { transform: translate(7px, 6px) scale(1.04); opacity: 0.45; }
+    }
+
+    /* Kanan: SFX + Moon Symbol Dark Hour Toggle + Motion + Calendar */
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .hud-btn {
+      appearance: none;
+      border: 1px solid rgba(125, 230, 253, 0.4);
+      background: rgba(7, 21, 48, 0.88);
+      color: var(--text-white);
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      padding: 6px 11px;
+      clip-path: var(--clip-para-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.22s ease, transform 0.18s var(--ease-snap);
+    }
+
+    .hud-btn:hover {
+      background: var(--brand-royal);
+      border-color: var(--accent-cyan);
+    }
+
+    .hud-btn[aria-pressed="true"] {
+      background: var(--accent-cyan);
+      color: var(--text-ink);
+      border-color: var(--accent-cyan);
+    }
+
+    /* Tombol Ikonik Simbol Bulan untuk Dark Hour Mode (tanpa teks DH) */
+    .hud-moon-btn {
+      width: 38px;
+      height: 32px;
+      padding: 0;
+      position: relative;
+      border: 1px solid rgba(255, 214, 10, 0.55);
+      background: rgba(7, 21, 48, 0.9);
+      color: var(--accent-gold);
+      clip-path: var(--clip-para-sm);
+      box-shadow: 0 0 10px rgba(255, 214, 10, 0.18);
+    }
+
+    .hud-moon-btn svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+      transition: transform 0.35s var(--ease-snap), filter 0.3s ease;
+    }
+
+    .hud-moon-btn:hover {
+      background: rgba(18, 82, 196, 0.85);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      box-shadow: 0 0 14px rgba(255, 214, 10, 0.38);
+    }
+
+    .hud-moon-btn:hover svg {
+      transform: rotate(-14deg) scale(1.08);
+    }
+
+    .hud-moon-btn[aria-pressed="true"] {
+      background: rgba(27, 227, 122, 0.18);
+      border-color: var(--accent-darkhour);
+      color: var(--accent-darkhour);
+      box-shadow: 0 0 16px rgba(27, 227, 122, 0.55), inset 0 0 10px rgba(27, 227, 122, 0.25);
+      animation: moonHaloPulse 2.2s ease-in-out infinite;
+    }
+
+    .hud-moon-btn[aria-pressed="true"] svg {
+      transform: rotate(-18deg) scale(1.1);
+      filter: drop-shadow(0 0 6px rgba(27, 227, 122, 0.9));
+    }
+
+    @keyframes moonHaloPulse {
+      0%, 100% { box-shadow: 0 0 12px rgba(27, 227, 122, 0.45), inset 0 0 8px rgba(27, 227, 122, 0.2); }
+      50% { box-shadow: 0 0 22px rgba(27, 227, 122, 0.85), inset 0 0 12px rgba(27, 227, 122, 0.35); }
+    }
+
+    /* Equalizer mini bars untuk SFX */
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 10px;
+    }
+    .eq-bars span {
+      width: 2px;
+      height: 3px;
+      background: currentColor;
+    }
+    .hud-btn[aria-pressed="true"] .eq-bars span {
+      animation: eqBounce 0.65s ease-in-out infinite alternate;
+    }
+    .hud-btn[aria-pressed="true"] .eq-bars span:nth-child(1) { height: 8px; animation-delay: 0s; }
+    .hud-btn[aria-pressed="true"] .eq-bars span:nth-child(2) { height: 10px; animation-delay: 0.15s; }
+    .hud-btn[aria-pressed="true"] .eq-bars span:nth-child(3) { height: 6px; animation-delay: 0.3s; }
+
+    @keyframes eqBounce {
+      0% { transform: scaleY(0.35); }
+      100% { transform: scaleY(1); }
+    }
+
+    .calendar-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(7, 26, 74, 0.85);
+      border: 1px solid rgba(22, 207, 251, 0.45);
+      padding: 4px 12px 4px 14px;
+      clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    body.dark-hour .calendar-pill {
+      background: rgba(7, 43, 36, 0.88);
+      border-color: rgba(27, 227, 122, 0.45);
+    }
+
+    .cal-date {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--hover-white);
+    }
+
+    .cal-day {
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    /* Fixed Bottom Navigation Bar Khusus Mobile (< 960px) */
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 48;
+      background: rgba(3, 8, 24, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(22, 207, 251, 0.35);
+      padding: 7px 8px calc(7px + env(safe-area-inset-bottom, 0px));
+    }
+
+    body.dark-hour .mobile-bottom-nav {
+      background: rgba(2, 14, 12, 0.96);
+      border-top-color: rgba(27, 227, 122, 0.38);
+    }
+
+    .mobile-bottom-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    .mobile-tab {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      padding: 6px 2px;
+      background: rgba(13, 43, 92, 0.52);
+      clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%);
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 700;
+      transition: background 0.16s ease, color 0.16s ease;
+    }
+
+    .mobile-tab-num {
+      font-size: 9.5px;
+      color: var(--accent-aqua);
+    }
+
+    .mobile-tab-lbl {
+      font-size: 10px;
+      letter-spacing: 0.02em;
+    }
+
+    .mobile-tab.is-active {
+      background: var(--hover-white);
+      color: var(--text-ink);
+      box-shadow: 0 3px 0 var(--accent-pink-pulse);
+    }
+
+    .mobile-tab.is-active .mobile-tab-num {
+      color: var(--accent-crimson);
+    }
+
+    /* =========================================================================
+       4. STRUKTUR SECTION VERTIKAL & WATERMARK RAKSASA
+       ========================================================================= */
+    main {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      padding-top: var(--header-h);
+    }
+
+    .p3-section {
+      position: relative;
+      width: 100%;
+      padding: 84px 20px;
+      overflow: hidden;
+    }
+
+    .p3-section.alt-band {
+      background: linear-gradient(180deg, rgba(7, 26, 74, 0.45) 0%, rgba(3, 8, 24, 0.65) 100%);
+      clip-path: polygon(0 28px, 100% 0, 100% calc(100% - 28px), 0 100%);
+      padding-top: 104px;
+      padding-bottom: 104px;
+    }
+
+    body.dark-hour .p3-section.alt-band {
+      background: linear-gradient(180deg, rgba(7, 43, 36, 0.48) 0%, rgba(2, 14, 12, 0.68) 100%);
+    }
+
+    .section-watermark {
+      position: absolute;
+      top: 18px;
+      left: -18px;
+      font-family: var(--font-display);
+      font-size: clamp(72px, 13vw, 172px);
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+      color: rgba(125, 230, 253, 0.055);
+      -webkit-text-stroke: 1.5px rgba(22, 207, 251, 0.13);
+      transform: rotate(-6deg);
+      pointer-events: none;
+      user-select: none;
+      white-space: nowrap;
+      z-index: 0;
+    }
+
+    .section-container {
+      position: relative;
+      z-index: 2;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 34px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(125, 230, 253, 0.25);
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--text-ink);
+      background: var(--accent-cyan);
+      padding: 3px 12px;
+      clip-path: var(--clip-para-sm);
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 700;
+      font-style: italic;
+      color: var(--text-white);
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+
+    .badge-gold {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--text-ink);
+      background: var(--accent-gold);
+      padding: 4px 13px;
+      clip-path: var(--clip-para-sm);
+      letter-spacing: 0.04em;
+    }
+
+    /* Animasi Scroll-Reveal via IntersectionObserver */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 26px, 0);
+      transition: opacity 0.55s var(--ease-snap), transform 0.55s var(--ease-snap);
+      transition-delay: calc(var(--stagger, 0) * 75ms);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* =========================================================================
+       5. SECTION 01: HERO & SUMMARY (FOTO PEMILIK + FILTER P3R DEFAULT ON)
+       ========================================================================= */
+    .hero-section {
+      padding-top: 52px;
+      padding-bottom: 84px;
+      min-height: calc(100dvh - var(--header-h));
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 390px) minmax(0, 1fr);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .portrait-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .portrait-frame {
+      position: relative;
+      width: 100%;
+      max-width: 375px;
+      aspect-ratio: 400 / 440;
+      animation: portraitBob 5.5s ease-in-out infinite;
+    }
+
+    @keyframes portraitBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .portrait-arc-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .arc-crescent {
+      fill: #0B5CFF;
+      filter: drop-shadow(0 0 14px rgba(11, 92, 255, 0.48));
+      transition: fill 0.4s ease, filter 0.4s ease;
+    }
+
+    body.dark-hour .arc-crescent {
+      fill: #0FB96A;
+      filter: drop-shadow(0 0 14px rgba(27, 227, 122, 0.48));
+    }
+
+    .portrait-echo {
+      position: absolute;
+      left: 53%;
+      bottom: 6px;
+      height: 105%;
+      width: auto;
+      max-width: none;
+      z-index: 2;
+      pointer-events: none;
+      transform: translate(calc(-50% - 8px), 0) scale(1.02);
+      transform-origin: center bottom;
+      opacity: 0.45;
+      filter: brightness(0) saturate(100%) invert(24%) sepia(92%) saturate(2800%) hue-rotate(213deg) brightness(68%) contrast(102%) drop-shadow(0 0 4px rgba(18, 86, 200, 0.38));
+      transition: filter 0.4s ease;
+    }
+
+    body.dark-hour .portrait-echo {
+      filter: brightness(0) saturate(100%) invert(52%) sepia(72%) saturate(520%) hue-rotate(102deg) brightness(66%) contrast(102%) drop-shadow(0 0 4px rgba(20, 160, 92, 0.38));
+    }
+
+    .portrait-flip-trigger {
+      position: absolute;
+      left: 53%;
+      bottom: 6px;
+      height: 105%;
+      aspect-ratio: 1749 / 2336;
+      transform: translateX(-50%);
+      z-index: 3;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      perspective: 1100px;
+    }
+
+    .portrait-flipper {
+      display: block;
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.62s var(--ease-snap);
+    }
+
+    .portrait-frame.is-flipped .portrait-flipper {
+      transform: rotateY(180deg);
+    }
+
+    .portrait-face {
+      position: absolute;
+      inset: 0;
+      display: block;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .portrait-front {
+      transform: rotateY(0deg) translateZ(1px);
+    }
+
+    .portrait-back {
+      transform: rotateY(180deg) translateZ(1px);
+    }
+
+    .portrait-cutout {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      filter:
+        drop-shadow(0 0 1.5px rgba(34, 130, 230, 0.7))
+        drop-shadow(0 0 5px rgba(18, 86, 200, 0.48));
+      transition: filter 0.4s ease;
+    }
+
+    .portrait-cutout-alt {
+      filter:
+        drop-shadow(0 0 1.5px rgba(119, 254, 252, 0.65))
+        drop-shadow(0 0 5px rgba(22, 207, 251, 0.45));
+    }
+
+    body.dark-hour .portrait-cutout {
+      filter:
+        drop-shadow(0 0 1.5px rgba(72, 210, 140, 0.7))
+        drop-shadow(0 0 5px rgba(18, 150, 88, 0.48));
+    }
+
+    body.dark-hour .portrait-cutout-alt {
+      filter:
+        drop-shadow(0 0 1.5px rgba(180, 255, 224, 0.65))
+        drop-shadow(0 0 5px rgba(27, 227, 122, 0.45));
+    }
+
+    .portrait-fallback-svg {
+      position: absolute;
+      left: 53%;
+      bottom: 6px;
+      height: 82%;
+      width: auto;
+      z-index: 3;
+      transform: translateX(-50%);
+    }
+
+    .portrait-base-bar {
+      position: absolute;
+      left: 8%;
+      right: 2%;
+      bottom: 0;
+      height: 8px;
+      z-index: 4;
+      pointer-events: none;
+      clip-path: polygon(9px 0%, 100% 0%, calc(100% - 9px) 100%, 0% 100%);
+      background: linear-gradient(90deg, #105BFF 0%, #16CFFB 58%, #77FEFC 100%);
+      box-shadow: 0 0 10px rgba(22, 207, 251, 0.4);
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    body.dark-hour .portrait-base-bar {
+      background: linear-gradient(90deg, #0F6B52 0%, #1BE37A 58%, #B4FFE0 100%);
+      box-shadow: 0 0 14px rgba(27, 227, 122, 0.55);
+    }
+
+    .hero-profile {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .status-online {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      align-self: flex-start;
+      background: rgba(3, 8, 24, 0.78);
+      border-left: 3px solid var(--accent-darkhour);
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent-darkhour);
+    }
+
+    .online-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent-darkhour);
+      box-shadow: 0 0 10px var(--accent-darkhour);
+      animation: dotPulse 1.9s ease-in-out infinite;
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    .hero-name {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5.4vw, 58px);
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1.04;
+      color: var(--text-white);
+      text-shadow: 0 4px 18px rgba(3, 8, 24, 0.75);
+    }
+
+    .hero-role-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--accent-cyan);
+      color: var(--text-ink);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      font-style: italic;
+      padding: 4px 15px;
+      clip-path: var(--clip-para-sm);
+      letter-spacing: 0.05em;
+    }
+
+    .hero-summary {
+      background: rgba(7, 21, 48, 0.72);
+      border-left: 4px solid var(--accent-cyan);
+      padding: 15px 18px;
+      font-size: 15px;
+      color: var(--text-white);
+      line-height: 1.68;
+    }
+
+    .cta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      background: var(--accent-cyan);
+      color: var(--text-ink);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      font-style: italic;
+      padding: 11px 22px;
+      clip-path: var(--clip-para-sm);
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-snap), background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--hover-white);
+      transform: translateX(4px);
+      box-shadow: -5px 5px 0 var(--accent-pink-pulse);
+    }
+
+    .btn-secondary {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--accent-aqua);
+      background: rgba(3, 8, 24, 0.72);
+      color: var(--text-white);
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 700;
+      font-style: italic;
+      padding: 10px 20px;
+      clip-path: var(--clip-para-sm);
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-snap), background 0.18s ease, color 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--hover-white);
+      color: var(--text-ink);
+      transform: translateX(4px);
+    }
+
+    /* =========================================================================
+       6. SECTION 02: EDUCATION (VERTICAL DIAGONAL TIMELINE)
+       ========================================================================= */
+    .timeline {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding-left: 34px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 8px;
+      bottom: 8px;
+      width: 3px;
+      background: linear-gradient(180deg, var(--accent-cyan), var(--brand-royal), rgba(22, 207, 251, 0.2));
+    }
+
+    .edu-card {
+      position: relative;
+      background: linear-gradient(155deg, rgba(13, 43, 92, 0.86) 0%, rgba(7, 21, 48, 0.94) 100%);
+      border-left: 4px solid var(--accent-cyan);
+      padding: 20px 24px;
+      clip-path: var(--clip-corner);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.22s var(--ease-snap), background 0.22s ease;
+    }
+
+    .edu-card::before {
+      content: "";
+      position: absolute;
+      left: -35px;
+      top: 24px;
+      width: 14px;
+      height: 14px;
+      background: var(--accent-cyan);
+      border: 3px solid var(--bg-abyss);
+      box-shadow: 0 0 12px var(--accent-cyan);
+      transform: rotate(45deg);
+    }
+
+    .edu-card:hover {
+      transform: translateX(6px);
+      background: linear-gradient(155deg, rgba(18, 82, 196, 0.45) 0%, rgba(7, 21, 48, 0.96) 100%);
+    }
+
+    .edu-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .period-tag {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      font-style: italic;
+      color: var(--text-ink);
+      background: var(--accent-aqua);
+      padding: 3px 12px;
+      clip-path: var(--clip-para-sm);
+    }
+
+    .edu-degree {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .edu-inst {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-ice);
+    }
+
+    .edu-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .edu-thesis {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-top: 4px;
+    }
+
+    .edu-bullets {
+      margin: 2px 0 4px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .edu-bullets li::marker {
+      color: var(--accent-cyan);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 2px;
+    }
+
+    .tag-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-ink);
+      background: var(--accent-aqua);
+      padding: 3px 10px;
+      clip-path: var(--clip-para-sm);
+    }
+
+    .tag-chip.subtle {
+      background: rgba(22, 207, 251, 0.13);
+      color: var(--accent-ice);
+      border: 1px solid rgba(125, 230, 253, 0.32);
+    }
+
+    /* =========================================================================
+       7. SECTION 03: EXPERIENCE (PERSONA QUEST LOG STACK)
+       ========================================================================= */
+    .quest-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .quest-card {
+      background: rgba(7, 21, 48, 0.88);
+      border-left: 5px solid var(--accent-gold);
+      clip-path: var(--clip-corner);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s var(--ease-snap);
+    }
+
+    .quest-card:hover {
+      transform: translateX(4px);
+    }
+
+    .quest-card.is-open {
+      background: linear-gradient(155deg, rgba(18, 82, 196, 0.34) 0%, rgba(7, 21, 48, 0.96) 100%);
+      border-left-color: var(--accent-cyan);
+    }
+
+    .quest-trigger {
+      width: 100%;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      padding: 18px 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .quest-role {
+      font-family: var(--font-display);
+      font-size: 18.5px;
+      font-weight: 700;
+      color: var(--text-white);
+    }
+
+    .quest-meta {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent-aqua);
+      margin-top: 2px;
+    }
+
+    .quest-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .quest-status {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      clip-path: var(--clip-para-sm);
+      background: rgba(27, 227, 122, 0.16);
+      color: var(--accent-darkhour);
+      border: 1px solid rgba(27, 227, 122, 0.48);
+    }
+
+    .quest-status.done {
+      background: rgba(155, 184, 217, 0.14);
+      color: var(--text-muted);
+      border-color: rgba(155, 184, 217, 0.32);
+    }
+
+    .quest-chevron {
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: var(--accent-cyan);
+      transition: transform 0.24s var(--ease-snap);
+    }
+
+    .quest-card.is-open .quest-chevron {
+      transform: rotate(90deg);
+    }
+
+    .quest-body {
+      display: none;
+      padding: 0 22px 20px 24px;
+      border-top: 1px solid rgba(125, 230, 253, 0.18);
+    }
+
+    .quest-card.is-open .quest-body {
+      display: block;
+    }
+
+    .quest-bullets {
+      margin: 14px 0 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 14px;
+      color: var(--text-white);
+    }
+
+    /* =========================================================================
+       8. SECTION 04: PROJECTS (THUMBNAIL CARD LAYOUT + CASE STUDY MODAL)
+       ========================================================================= */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    .filter-pill {
+      appearance: none;
+      border: 1px solid rgba(125, 230, 253, 0.42);
+      background: rgba(3, 8, 24, 0.72);
+      color: var(--text-muted);
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 700;
+      font-style: italic;
+      padding: 7px 16px;
+      clip-path: var(--clip-para-sm);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-pill:hover {
+      color: var(--text-white);
+      border-color: var(--accent-cyan);
+    }
+
+    .filter-pill.is-active {
+      background: var(--hover-white);
+      color: var(--text-ink);
+      border-color: var(--hover-white);
+      box-shadow: 4px 4px 0 var(--accent-pink-pulse);
+    }
+
+    /* Grid 3 Kolom Kartu Proyek Ber-Thumbnail */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .project-card {
+      position: relative;
+      background: linear-gradient(180deg, rgba(13, 43, 92, 0.78) 0%, rgba(4, 12, 32, 0.96) 100%);
+      border: 1px solid rgba(22, 207, 251, 0.34);
+      clip-path: var(--clip-corner);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.26s var(--ease-snap), border-color 0.22s ease, box-shadow 0.26s ease;
+    }
+
+    .project-card:focus-within {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+
+    body.dark-hour .project-card {
+      background: linear-gradient(180deg, rgba(12, 59, 49, 0.78) 0%, rgba(2, 14, 12, 0.96) 100%);
+      border-color: rgba(27, 227, 122, 0.34);
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-ice);
+      box-shadow: 0 18px 36px rgba(3, 8, 24, 0.65);
+    }
+
+    /* Area Thumbnail Pratinjau Atas (16:9) */
+    .proj-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: radial-gradient(circle at 30% 25%, rgba(18, 82, 196, 0.48) 0%, rgba(7, 21, 48, 0.96) 72%, rgba(3, 8, 24, 1) 100%);
+      border-bottom: 1px solid rgba(22, 207, 251, 0.28);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    body.dark-hour .proj-thumb {
+      background: radial-gradient(circle at 30% 25%, rgba(15, 107, 82, 0.45) 0%, rgba(5, 30, 26, 0.96) 72%, rgba(2, 14, 12, 1) 100%);
+      border-bottom-color: rgba(27, 227, 122, 0.3);
+    }
+
+    .proj-thumb::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(125, 230, 253, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(125, 230, 253, 0.06) 1px, transparent 1px);
+      background-size: 22px 22px;
+      pointer-events: none;
+    }
+
+    .proj-thumb-media {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.38s var(--ease-snap);
+    }
+
+    .project-card:hover .proj-thumb-media {
+      transform: scale(1.045);
+    }
+
+    .proj-thumb-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 4px;
+    }
+
+    .proj-thumb-media img.contain {
+      object-fit: contain;
+      object-position: center;
+      background: #ffffff;
+    }
+
+    .proj-thumb-media svg {
+      width: 100%;
+      height: 100%;
+      max-width: 440px;
+      filter: drop-shadow(0 12px 22px rgba(3, 8, 24, 0.65));
+    }
+
+    .proj-corner-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 2;
+      pointer-events: none;
+      font-family: var(--font-display);
+      font-size: 10.5px;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.06em;
+      color: var(--text-ink);
+      background: var(--accent-gold);
+      padding: 3px 10px;
+      clip-path: var(--clip-para-sm);
+    }
+
+    /* Isi Kartu Proyek */
+    .proj-body {
+      padding: 16px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex: 1;
+    }
+
+    .proj-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .proj-cat {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+    }
+
+    .proj-date {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .proj-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--text-white);
+      transition: color 0.18s ease;
+    }
+
+    .proj-card-link {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .proj-card-link::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    .proj-card-link:focus-visible {
+      outline: none;
+    }
+
+    .project-card:hover .proj-title {
+      color: var(--accent-ice);
+    }
+
+    .proj-desc {
+      font-size: 13.8px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .proj-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .proj-chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--accent-ice);
+      background: rgba(22, 207, 251, 0.1);
+      border: 1px solid rgba(125, 230, 253, 0.34);
+      padding: 3px 10px;
+      clip-path: var(--clip-para-sm);
+    }
+
+    /* Footer Kartu Proyek */
+    .proj-footer {
+      margin-top: auto;
+      padding: 12px 18px 14px;
+      border-top: 1px solid rgba(125, 230, 253, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .proj-links {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .proj-github-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--accent-aqua);
+      transition: color 0.18s ease, transform 0.18s var(--ease-snap);
+    }
+
+    .proj-github-link:hover {
+      color: var(--hover-white);
+      transform: translateX(2px);
+    }
+
+    .proj-case-btn {
+      color: var(--text-white);
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      font-style: italic;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      clip-path: var(--clip-para-sm);
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s var(--ease-snap);
+    }
+
+    .project-card:hover .proj-case-btn {
+      background: var(--hover-white);
+      color: var(--text-ink);
+      transform: translateX(3px);
+    }
+
+    /* =========================================================================
+       9. SECTION 04: SKILLS (DROPDOWN KATEGORI INTERAKTIF 2 KOLOM)
+       ========================================================================= */
+    .skills-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: -18px;
+      margin-bottom: 24px;
+    }
+
+    .skills-hint svg {
+      color: var(--accent-cyan);
+      flex-shrink: 0;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    .skill-dropdown {
+      background: linear-gradient(155deg, rgba(13, 43, 92, 0.72) 0%, rgba(7, 21, 48, 0.92) 100%);
+      border: 1px solid rgba(22, 207, 251, 0.28);
+      clip-path: var(--clip-corner-sm);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, transform 0.2s var(--ease-snap);
+    }
+
+    body.dark-hour .skill-dropdown {
+      background: linear-gradient(155deg, rgba(12, 59, 49, 0.72) 0%, rgba(5, 30, 26, 0.92) 100%);
+      border-color: rgba(27, 227, 122, 0.28);
+    }
+
+    .skill-dropdown:hover {
+      border-color: rgba(125, 230, 253, 0.65);
+    }
+
+    .skill-dropdown.is-open {
+      background: linear-gradient(155deg, rgba(18, 82, 196, 0.34) 0%, rgba(7, 21, 48, 0.96) 100%);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 10px 26px rgba(3, 8, 24, 0.45), inset 0 0 0 1px rgba(22, 207, 251, 0.22);
+    }
+
+    body.dark-hour .skill-dropdown.is-open {
+      background: linear-gradient(155deg, rgba(15, 107, 82, 0.36) 0%, rgba(5, 30, 26, 0.96) 100%);
+      border-color: var(--accent-darkhour);
+      box-shadow: 0 10px 26px rgba(2, 14, 12, 0.5), inset 0 0 0 1px rgba(27, 227, 122, 0.24);
+    }
+
+    .skill-trigger {
+      width: 100%;
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      padding: 16px 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .skill-trigger-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .skill-cat-icon {
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-cyan);
+      flex-shrink: 0;
+    }
+
+    .skill-cat-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.015em;
+      color: var(--text-white);
+    }
+
+    .skill-chevron-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(22, 207, 251, 0.14);
+      border: 1px solid rgba(125, 230, 253, 0.34);
+      color: var(--accent-aqua);
+      flex-shrink: 0;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.26s var(--ease-snap);
+    }
+
+    .skill-chevron-btn svg {
+      width: 15px;
+      height: 15px;
+      display: block;
+      transition: transform 0.26s var(--ease-snap);
+    }
+
+    .skill-dropdown.is-open .skill-chevron-btn {
+      background: var(--accent-cyan);
+      border-color: var(--accent-cyan);
+      color: var(--text-ink);
+    }
+
+    .skill-dropdown.is-open .skill-chevron-btn svg {
+      transform: rotate(180deg);
+    }
+
+    /* Animasi Smooth Accordion via CSS Grid */
+    .skill-body-wrap {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s var(--ease-snap);
+    }
+
+    .skill-dropdown.is-open .skill-body-wrap {
+      grid-template-rows: 1fr;
+    }
+
+    .skill-body-inner {
+      overflow: hidden;
+    }
+
+    .skill-chips {
+      padding: 2px 18px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-chip {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-ice);
+      background: rgba(3, 8, 24, 0.65);
+      border: 1px solid rgba(125, 230, 253, 0.32);
+      padding: 5px 12px;
+      clip-path: var(--clip-para-sm);
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s var(--ease-snap);
+    }
+
+    .skill-chip:hover {
+      background: var(--hover-white);
+      color: var(--text-ink);
+      border-color: var(--hover-white);
+      transform: translateY(-1px);
+    }
+
+    /* =========================================================================
+       10. FOOTER MINIMALIS, BACK-TO-TOP & TOAST NOTIFICATION
+       ========================================================================= */
+    .p3-footer {
+      position: relative;
+      z-index: 5;
+      background: rgba(3, 8, 24, 0.92);
+      border-top: 1px solid rgba(22, 207, 251, 0.24);
+      padding: 26px 20px;
+      text-align: center;
+    }
+
+    body.dark-hour .p3-footer {
+      background: rgba(2, 14, 12, 0.92);
+      border-top-color: rgba(27, 227, 122, 0.28);
+    }
+
+    .footer-minimal-text {
+      max-width: 1180px;
+      margin: 0 auto;
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .floating-stack {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .back-to-top {
+      appearance: none;
+      min-width: 86px;
+      border: 1px solid var(--accent-cyan);
+      background: rgba(7, 21, 48, 0.94);
+      color: var(--accent-ice);
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: 0.05em;
+      padding: 10px 16px;
+      clip-path: var(--clip-para-sm);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+      transition: opacity 0.24s ease, transform 0.24s var(--ease-snap), background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    body.dark-hour .back-to-top {
+      background: rgba(5, 30, 26, 0.94);
+    }
+
+    .back-to-top.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--hover-white);
+      color: var(--text-ink);
+    }
+
+    .p3-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      z-index: 95;
+      transform: translate(-50%, 16px);
+      background: var(--hover-white);
+      color: var(--text-ink);
+      border-left: 5px solid var(--accent-crimson);
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      font-style: italic;
+      padding: 10px 20px;
+      clip-path: var(--clip-para-sm);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.24s var(--ease-snap);
+    }
+
+    .p3-toast.is-show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    /* =========================================================================
+       11. RESPONSIF TABLET & MOBILE
+       ========================================================================= */
+    @media (max-width: 1060px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-bottom-nav {
+        display: block;
+      }
+
+      .p3-footer {
+        padding-bottom: 84px;
+      }
+
+      .floating-stack {
+        bottom: 78px;
+        right: 14px;
+      }
+
+      .p3-toast {
+        bottom: 82px;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        text-align: left;
+      }
+
+      .portrait-frame {
+        max-width: 290px;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+      :root {
+        --header-h: 62px;
+      }
+
+      .hud-inner {
+        padding: 8px 12px;
+        gap: 8px;
+      }
+
+      .brand-mobile-avatar {
+        display: block;
+      }
+
+      .brand-sub,
+      .calendar-pill {
+        display: none;
+      }
+
+      .brand-title {
+        font-size: 12.5px;
+      }
+
+      .p3-section {
+        padding: 60px 14px;
+      }
+
+      .p3-section.alt-band {
+        padding-top: 76px;
+        padding-bottom: 76px;
+      }
+
+      .hero-section {
+        padding-top: 30px;
+        min-height: auto;
+      }
+
+      .timeline {
+        padding-left: 26px;
+      }
+
+      .edu-card::before {
+        left: -27px;
+      }
+
+      .quest-trigger {
+        padding: 14px 16px;
+      }
+
+      .quest-body {
+        padding: 0 16px 16px 18px;
+      }
+
+      .skill-trigger {
+        padding: 14px 15px;
+      }
+
+      .skill-chips {
+        padding: 2px 15px 15px;
+      }
+    }
+
+    /* =========================================================================
+       12. AKSESIBILITAS: REDUCED MOTION
+       ========================================================================= */
+    body.reduced-motion .ocean-caustics,
+    body.reduced-motion .portrait-frame,
+    body.reduced-motion .online-dot,
+    body.reduced-motion .nav-link::before,
+    body.reduced-motion .hud-moon-btn[aria-pressed="true"],
+    body.reduced-motion .hud-btn[aria-pressed="true"] .eq-bars span {
+      animation: none !important;
+    }
+
+    body.reduced-motion .reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
+
+    body.reduced-motion .portrait-flipper {
+      transition: none !important;
+    }
+
+    body.reduced-motion * {
+      scroll-behavior: auto !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ocean-caustics,
+      .portrait-frame,
+      .online-dot,
+      .nav-link::before {
+        animation: none !important;
+      }
+
+      .portrait-flipper {
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 <body>
-    <nav>
-        <div class="wrap nav-container">
-            <a class="logo" href="#summary">Raditya Adhirajasa</a>
-            <ul class="nav-links">
-                <li><a href="#summary">Summary</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-            </ul>
-            <button class="hamburger" type="button" aria-label="Toggle menu"><i class="fas fa-bars"></i></button>
-        </div>
-    </nav>
+  <!-- Lapisan Latar Belakang Laut Dalam & Caustics -->
+  <div class="ocean-bg" aria-hidden="true">
+    <div class="ocean-shard-1"></div>
+    <div class="ocean-shard-2"></div>
+    <svg class="ocean-caustics" viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="causticGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#16CFFB" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#1252C4" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+      <path d="M0,180 Q360,70 720,190 T1440,140 L1440,0 L0,0 Z" fill="url(#causticGrad)" />
+      <path d="M0,710 Q400,600 800,720 T1440,660 L1440,900 L0,900 Z" fill="url(#causticGrad)" opacity="0.65" />
+      <circle cx="240" cy="280" r="110" fill="none" stroke="#7DE6FD" stroke-width="1.2" stroke-opacity="0.28" />
+      <circle cx="240" cy="280" r="170" fill="none" stroke="#16CFFB" stroke-width="0.9" stroke-opacity="0.18" />
+      <circle cx="1180" cy="640" r="140" fill="none" stroke="#77FEFC" stroke-width="1.1" stroke-opacity="0.2" />
+    </svg>
+  </div>
 
-    <!-- Summary -->
-    <section id="summary">
-        <div class="wrap hero">
-            <img src="media/radit - Copy.jpeg" width="220" height="220" alt="Muhammad Raditya Adhirajasa">
-            <div>
-                <p class="eyebrow">Data Engineering &middot; Data Science</p>
-                <h1>Muhammad Raditya Adhirajasa</h1>
-                <p class="lead">Computer Science graduate experienced in turning messy public-sector data into reliable pipelines and AI workflows at <strong>Telkom Indonesia</strong> and <strong>BPS RI</strong>. At Telkom, I modeled the BKPM enterprise registry with SQL cleaning pipelines, engineered a GCP (Vertex AI) RAG system for OSS licensing support, and built stakeholder quality reporting with Langfuse and Looker Studio. At BPS RI, I turned national socio-economic survey data into a reproducible Python and K-Means social-aid targeting workflow. My data stack also spans Databricks, Apache Airflow, PySpark, dbt, PostgreSQL, and Power BI.</p>
-                <div class="connect">
-                    <a class="btn" href="cv.html"><i class="fas fa-file-lines"></i> View CV</a>
-                    <a class="icon-link" href="https://www.linkedin.com/in/muhammad-raditya-adhirajasa/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a class="icon-link" href="https://github.com/MRadityaAdhirajasa" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                    <a class="icon-link" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=radityaadhirajasaa@gmail.com" target="_blank" rel="noopener" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                </div>
-            </div>
+  <!-- 1. FIXED TOP HUD NAVIGATION BAR -->
+  <header class="hud-header" id="hudHeader">
+    <div class="hud-inner">
+      <a href="#summary" class="brand-ribbon" aria-label="Back to Summary">
+        <span class="brand-mobile-avatar" id="mobileAvatar" aria-hidden="true"></span>
+        <span>
+          <span class="brand-title" id="brandTitle">RADITYA // PORTFOLIO</span>
+          <span class="brand-sub" id="brandSub">Data Engineering &middot; Data Science</span>
+        </span>
+      </a>
+
+      <nav aria-label="Main portfolio navigation">
+        <ul class="nav-links">
+          <li class="nav-item">
+            <a href="#summary" class="nav-link is-active" data-section="summary">
+              <span class="nav-num">01</span><span class="nav-txt">SUMMARY</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#education" class="nav-link" data-section="education">
+              <span class="nav-num">02</span><span class="nav-txt">EDUCATION</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#experience" class="nav-link" data-section="experience">
+              <span class="nav-num">03</span><span class="nav-txt">EXPERIENCE</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#skills" class="nav-link" data-section="skills">
+              <span class="nav-num">04</span><span class="nav-txt">SKILLS</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#projects" class="nav-link" data-section="projects">
+              <span class="nav-num">05</span><span class="nav-txt">PROJECTS</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="hud-right">
+        <button type="button" class="hud-btn" id="btnSfx" aria-pressed="true" title="Toggle UI click sound effects">
+          <span class="eq-bars" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span>SFX</span>
+        </button>
+
+        <!-- Moon Symbol Button for Dark Hour Mode -->
+        <button type="button" class="hud-btn hud-moon-btn" id="btnDarkHour" aria-pressed="false" aria-label="Toggle Dark Hour Mode" title="Dark Hour Mode">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" />
+          </svg>
+        </button>
+
+        <button type="button" class="hud-btn" id="btnMotion" aria-pressed="true" title="Toggle visual effects &amp; motion">
+          FX
+        </button>
+
+        <div class="calendar-pill" aria-label="Current date">
+          <span class="cal-date" id="calDate">--/--</span>
+          <span class="cal-day" id="calDay">---</span>
         </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. 01 SUMMARY / HERO SECTION (FOTO PEMILIK + SUMMARY + GITHUB & LINKEDIN) -->
+    <section class="p3-section hero-section" id="summary" aria-label="Profile Summary">
+      <div class="section-watermark" aria-hidden="true">SUMMARY</div>
+      <div class="section-container">
+        <div class="hero-grid">
+          <!-- Left Column: Owner Portrait (Persona 3 Reload Cutout + Crescent Arc) -->
+          <div class="portrait-column reveal">
+            <div class="portrait-frame" id="portraitFrame">
+              <svg class="portrait-arc-svg" viewBox="0 0 400 440" fill="none" aria-hidden="true">
+                <path class="arc-crescent" d="M 352.1 125.0 A 178 178 0 1 0 78.9 346.3 A 180.7 180.7 0 0 1 352.1 125.0 Z" />
+              </svg>
+              <img id="ownerPhotoEcho" class="portrait-echo" src="media/new3.png" alt="" aria-hidden="true" />
+              <button type="button" class="portrait-flip-trigger" id="portraitFlipBtn" aria-pressed="false" aria-label="Flip portrait to Persona style">
+                <span class="portrait-flipper">
+                  <span class="portrait-face portrait-front">
+                    <img id="ownerPhotoImg" class="portrait-cutout" src="media/new3.png" alt="Muhammad Raditya Adhirajasa" />
+                  </span>
+                  <span class="portrait-face portrait-back">
+                    <img id="ownerPhotoAlt" class="portrait-cutout portrait-cutout-alt" src="media/new4.png" alt="Muhammad Raditya Adhirajasa — Persona style" />
+                  </span>
+                </span>
+              </button>
+              <svg id="ownerPhotoSvg" class="portrait-fallback-svg" style="display:none;" viewBox="0 0 240 300" fill="none" role="img" aria-label="Portfolio owner portrait illustration">
+                <defs>
+                  <linearGradient id="suitGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#0D2B5C" />
+                    <stop offset="100%" stop-color="#030818" />
+                  </linearGradient>
+                  <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#CBE8FF" />
+                    <stop offset="100%" stop-color="#7EA6C9" />
+                  </linearGradient>
+                </defs>
+                <path d="M22,300 C26,232 62,198 120,198 C178,198 214,232 218,300 Z" fill="url(#suitGrad)" stroke="#16CFFB" stroke-width="2" />
+                <polygon points="96,198 120,256 144,198" fill="#F4FAFF" fill-opacity="0.92" />
+                <polygon points="113,216 127,216 123,276 117,276" fill="#C9102B" />
+                <rect x="106" y="164" width="28" height="38" rx="9" fill="url(#skinGrad)" />
+                <ellipse cx="120" cy="120" rx="44" ry="52" fill="url(#skinGrad)" stroke="#77FEFC" stroke-width="1.8" />
+                <path d="M74,116 C72,68 102,48 138,58 C166,65 172,94 166,122 C155,98 134,86 104,95 C89,100 80,108 74,116 Z" fill="#040812" stroke="#16CFFB" stroke-width="1.5" />
+                <polygon points="134,58 172,84 152,96 164,116 140,105" fill="#071530" />
+                <circle cx="77" cy="124" r="12" fill="#071530" stroke="#16CFFB" stroke-width="2.4" />
+                <circle cx="163" cy="124" r="12" fill="#071530" stroke="#16CFFB" stroke-width="2.4" />
+                <path d="M77,112 C78,60 162,60 163,112" stroke="#7DE6FD" stroke-width="3.2" fill="none" />
+              </svg>
+              <div class="portrait-base-bar" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Profil & Summary -->
+          <div class="hero-profile" id="heroProfileMount"></div>
+        </div>
+      </div>
     </section>
 
-    <!-- Education -->
-    <section id="education" class="alt">
-        <div class="wrap">
-            <h2 class="section-title">Education</h2>
-            <div class="entry">
-                <div class="entry-head">
-                    <h3>University of Lampung</h3>
-                    <span class="when">2021 – 2025</span>
-                </div>
-                <p class="sub">Bachelor of Computer Science &middot; GPA 3.60 / 4.00 &middot; Bandar Lampung, Indonesia</p>
-                <p class="label">Thesis: Implementation of a CRNN with BiLSTM for Speech Emotion Recognition</p>
-                <ul>
-                    <li>Built a CRNN (CNN + BiLSTM) model that classifies a speaker's emotion from audio spectral features.</li>
-                    <li>Reached 68% accuracy on the CREMA-D dataset, 10 percentage points above the published CNN baseline.</li>
-                    <li>Hardened the model against noise with pitch-shifting and time-stretching augmentation, then deployed it as an interactive Streamlit web app.</li>
-                </ul>
-            </div>
+    <!-- 3. 02 EDUCATION SECTION -->
+    <section class="p3-section alt-band" id="education" aria-label="Education">
+      <div class="section-watermark" aria-hidden="true">EDUCATION</div>
+      <div class="section-container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">02 // ACADEMIC</span>
+            <h2 class="section-title">EDUCATION</h2>
+          </div>
         </div>
+        <div class="timeline" id="educationMount"></div>
+      </div>
     </section>
 
-    <!-- Experience -->
-    <section id="experience">
-        <div class="wrap">
-            <h2 class="section-title">Experience</h2>
-
-            <div class="entry">
-                <div class="entry-head">
-                    <h3>Data Science Intern &middot; Telkom Indonesia</h3>
-                    <span class="when">Dec 2025 – Jun 2026</span>
-                </div>
-                <p class="sub">Jakarta, Indonesia</p>
-                <ul>
-                    <li>Modeled the BKPM enterprise registry end-to-end, authoring an ERD across 18 entities and writing SQL cleaning and ingestion pipelines that eliminated duplicate and inconsistent records blocking downstream analytics.</li>
-                    <li>Engineered a RAG pipeline on Vertex AI (GCP) to automate first-line OSS BKPM licensing support, owning the ingestion, chunking, and retrieval layers over 50 scraped pages and FAQ records and lifting answer accuracy from 61% to 88% on a 50-question internal evaluation set.</li>
-                    <li>Instrumented pipelines with Langfuse and published Looker Studio dashboards that turned raw evaluation traces into per-release quality metrics stakeholders could read without engineering support.</li>
-                    <li>Benchmarked Gemini fine-tuning against AutoML baselines on Vertex AI for a binary customer-deposit classification case, then recommended the winning configuration on cost-versus-accuracy grounds.</li>
-                    <li>Designed and executed an LLM-as-a-Judge evaluation framework for Sekretariat Negara, scoring outputs on 5 criteria across 60 test prompts to catch grounding and alignment failures before release.</li>
-                    <li>Led PageIndex vectorless retrieval R&amp;D on table-heavy RPJMD documents for the West Java Provincial Government, delivering a comparative report that informed the production framework decision, and prototyped Chain-of-Thought distillation experiments.</li>
-                </ul>
-            </div>
-
-            <div class="entry">
-                <div class="entry-head">
-                    <h3>Data Science Intern &middot; Badan Pusat Statistik RI (Statistics Indonesia)</h3>
-                    <span class="when">Jun 2024 – Aug 2024</span>
-                </div>
-                <p class="sub">Jakarta, Indonesia</p>
-                <ul>
-                    <li>Built reproducible Python (Pandas, NumPy) feature-engineering and dimensionality-reduction pipelines across 300,000 national socio-economic household records and 32 demographic variables.</li>
-                    <li>Developed a K-Means segmentation model to automate social-aid targeting, resolving households into 3 actionable clusters by asset ownership and dependency ratio.</li>
-                    <li>Validated cluster integrity against Silhouette, Calinski-Harabasz, and Davies-Bouldin scores, then translated the segments into a scalable targeting workflow recommended to program stakeholders.</li>
-                </ul>
-            </div>
-
-            <div class="entry">
-                <div class="entry-head">
-                    <h3>Teaching Assistant &middot; University of Lampung</h3>
-                    <span class="when">Aug 2023 – Jun 2024</span>
-                </div>
-                <p class="sub">Artificial Intelligence, Declarative Programming, Computer Networks</p>
-                <ul>
-                    <li>Taught hands-on lab sessions to 100+ students across three semesters, converting machine learning, logic programming, and networking theory into runnable Python implementations.</li>
-                    <li>Authored the Artificial Intelligence Python lab curriculum with custom datasets and reusable Scikit-learn and TensorFlow templates adopted as primary lab material by subsequent cohorts.</li>
-                    <li>Ran intensive debugging clinics on student projects, mentoring cohorts end-to-end from data preprocessing to model evaluation and reaching a 100% course completion rate in Declarative Programming.</li>
-                </ul>
-            </div>
+    <!-- 4. 03 EXPERIENCE SECTION -->
+    <section class="p3-section" id="experience" aria-label="Work Experience">
+      <div class="section-watermark" aria-hidden="true">EXPERIENCE</div>
+      <div class="section-container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">03 // CAREER</span>
+            <h2 class="section-title">EXPERIENCE &amp; QUEST LOG</h2>
+          </div>
         </div>
+        <div class="quest-stack" id="experienceMount"></div>
+      </div>
     </section>
 
-    <!-- Skills -->
-    <section id="skills" class="alt">
-        <div class="wrap">
-            <h2 class="section-title">Skills</h2>
-            <p class="hint"><i class="fas fa-hand-pointer"></i> Click a category to see the tools inside.</p>
-            <div class="skills" id="skills-container"></div>
+    <!-- 5. 04 SKILLS SECTION -->
+    <section class="p3-section alt-band" id="skills" aria-label="Skills">
+      <div class="section-watermark" aria-hidden="true">SKILLS</div>
+      <div class="section-container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">04 // EXPERTISE</span>
+            <h2 class="section-title">SKILLS</h2>
+          </div>
         </div>
+
+        <p class="skills-hint reveal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2" />
+            <path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v6" />
+            <path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8" />
+            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" />
+          </svg>
+          <span>Click a category to see the tools inside.</span>
+        </p>
+
+        <div class="skills-grid" id="skillsMount"></div>
+      </div>
     </section>
 
-    <!-- Projects -->
-    <section id="projects">
-        <div class="wrap">
-            <h2 class="section-title">Projects</h2>
-            <div class="filters" id="filters"></div>
-            <div class="projects" id="projects-container"></div>
+    <!-- 6. 05 PROJECTS SECTION -->
+    <section class="p3-section" id="projects" aria-label="Projects">
+      <div class="section-watermark" aria-hidden="true">PROJECTS</div>
+      <div class="section-container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">05 // PORTFOLIO</span>
+            <h2 class="section-title">PROJECTS</h2>
+          </div>
         </div>
+
+        <div class="filter-bar reveal" id="projectFilters" role="group" aria-label="Filter projects by category"></div>
+        <div class="projects-grid" id="projectsGridMount"></div>
+      </div>
     </section>
+  </main>
 
-    <footer>
-        <div class="wrap">&copy; Muhammad Raditya Adhirajasa &middot; Bandar Lampung, Indonesia (open to relocation)</div>
-    </footer>
+  <!-- 7. MINIMAL FOOTER -->
+  <footer class="p3-footer">
+    <p class="footer-minimal-text" id="footerMinimalText">© Muhammad Raditya Adhirajasa · Bandar Lampung, Indonesia (open to relocation)</p>
+  </footer>
 
-    <script src="projects.js"></script>
-    <script>
-        const SKILLS = [
-            { icon: 'fas fa-code', title: 'Languages', items: ['Python', 'SQL', 'TypeScript', 'Kotlin', 'PHP'] },
-            { icon: 'fas fa-cogs', title: 'Orchestration & Processing', items: ['Apache Airflow', 'PySpark', 'Databricks (Jobs, Unity Catalog, SQL warehouse)', 'Delta Lake'] },
-            { icon: 'fas fa-project-diagram', title: 'Transformation & Modeling', items: ['dbt (incremental models, snapshots, tests)', 'Dimensional modeling', 'SCD Type 2', 'Medallion architecture', 'ERD design'] },
-            { icon: 'fas fa-database', title: 'Databases & DevOps', items: ['PostgreSQL', 'MySQL', 'Supabase', 'NoSQL', 'Docker', 'Docker Compose', 'Git', 'GitHub Actions', 'Vercel', 'DBeaver'] },
-            { icon: 'fas fa-brain', title: 'Machine Learning & Statistics', items: ['Scikit-learn', 'TensorFlow', 'PyTorch', 'Deep learning', 'LLM fine-tuning (QLoRA, PEFT)', 'OpenCV', 'Classification', 'Clustering'] },
-            { icon: 'fas fa-chart-bar', title: 'Analytics & Visualization', items: ['Power BI', 'Tableau', 'Looker Studio', 'Streamlit', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Google Sheets'] },
-            { icon: 'fas fa-network-wired', title: 'LLM Systems & Retrieval', items: ['LangGraph', 'RAG', 'Qdrant vector database', 'Prompt engineering', 'Vertex AI RAG Engine', 'Langfuse tracing', 'LLM-as-a-judge evaluation', 'Google Cloud Platform', 'FastAPI'] },
-            { icon: 'fas fa-laptop-code', title: 'Web & Mobile Development', items: ['Vue 3', 'Tailwind CSS', 'Vite', 'Bootstrap', 'SCSS', 'CodeIgniter 4', 'Jetpack Compose', 'Android (Room, WorkManager)'] },
-            { icon: 'fas fa-globe', title: 'Spoken Languages', items: ['Indonesian (native)', 'English (conversation)', 'Japanese (JLPT N3)'] }
-        ];
+  <!-- Fixed Bottom Navigation Bar for Mobile -->
+  <nav class="mobile-bottom-nav" aria-label="Mobile bottom navigation">
+    <div class="mobile-bottom-grid">
+      <a href="#summary" class="mobile-tab is-active" data-section="summary"><span class="mobile-tab-num">01</span><span class="mobile-tab-lbl">SUM</span></a>
+      <a href="#education" class="mobile-tab" data-section="education"><span class="mobile-tab-num">02</span><span class="mobile-tab-lbl">EDU</span></a>
+      <a href="#experience" class="mobile-tab" data-section="experience"><span class="mobile-tab-num">03</span><span class="mobile-tab-lbl">EXP</span></a>
+      <a href="#skills" class="mobile-tab" data-section="skills"><span class="mobile-tab-num">04</span><span class="mobile-tab-lbl">SKL</span></a>
+      <a href="#projects" class="mobile-tab" data-section="projects"><span class="mobile-tab-num">05</span><span class="mobile-tab-lbl">PROJ</span></a>
+    </div>
+  </nav>
 
-        // Fade elements in the first time they scroll into view.
-        const io = new IntersectionObserver(entries => entries.forEach(e => {
-            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-        }), { threshold: 0.08 });
-        const reveal = selector => document.querySelectorAll(selector).forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  <!-- Floating Back-to-Top, BGM Toggle (injected by persona-shared.js) & Toast Notification -->
+  <div class="floating-stack">
+    <button type="button" class="back-to-top" id="btnBackToTop" aria-label="Back to top">TOP ↑</button>
+  </div>
+  <div class="p3-toast" id="p3Toast" role="status" aria-live="polite"></div>
 
-        document.getElementById('skills-container').innerHTML = SKILLS.map(s => `
-            <details>
-                <summary><i class="ico ${s.icon}"></i>${s.title}<span class="chev"><i class="fas fa-chevron-down"></i></span></summary>
-                <div class="chips">${s.items.map(i => `<span class="chip">${i}</span>`).join('')}</div>
-            </details>`).join('');
+  <script src="projects.js"></script>
+  <script src="persona-shared.js"></script>
+  <script>
+    /* =========================================================================
+       DATA PORTOFOLIO TERPUSAT (DISINKRONKAN DENGAN INDEX.HTML, CV.HTML & PROJECTS.JS)
+       ========================================================================= */
+    const PORTFOLIO_DATA = {
+      owner: {
+        name: 'Muhammad Raditya Adhirajasa',
+        brand: 'RADITYA // PORTFOLIO',
+        role: 'DATA ENGINEERING · DATA SCIENCE',
+        roleShort: 'Data Engineering · Data Science',
+        location: 'Bandar Lampung, Indonesia (open to relocation)',
+        email: 'radityaadhirajasaa@gmail.com',
+        github: 'https://github.com/MRadityaAdhirajasa',
+        linkedin: 'https://www.linkedin.com/in/muhammad-raditya-adhirajasa/',
+        cvUrl: 'persona-cv.html',
+        photo: 'media/new3.png',
+        availability: 'Bandar Lampung, Indonesia',
+        summary:
+          'Computer Science graduate experienced in turning messy public-sector data into reliable pipelines and AI workflows at Telkom Indonesia and BPS RI. At Telkom, I modeled the BKPM enterprise registry with SQL cleaning pipelines, engineered a GCP (Vertex AI) RAG system for OSS licensing support, and built stakeholder quality reporting with Langfuse and Looker Studio. At BPS RI, I turned national socio-economic survey data into a reproducible Python and K-Means social-aid targeting workflow. My data stack also spans Databricks, Apache Airflow, PySpark, dbt, PostgreSQL, and Power BI.'
+      },
 
-        function showProjects(type) {
-            const activeType = TYPES[type] ? type : 'all';
-            const list = filterProjects(activeType);
-            const fromParam = activeType !== 'all' ? `&from=${encodeURIComponent(activeType)}` : '';
-            document.querySelectorAll('.filter').forEach(b => b.classList.toggle('active', b.dataset.type === activeType));
-            document.getElementById('projects-container').innerHTML = list.map(p => `
-                <article class="card${p.featured ? ' is-featured' : ''}">
-                    <div class="thumb">${p.thumb
-                        ? `<img src="${encodeURI(p.thumb)}" alt="${p.title} preview" loading="lazy"${p.contain ? ' class="contain"' : ''}>`
-                        : `<i class="${TYPE_ICON[p.type]}"></i>`}</div>
-                    <div class="card-body">
-                        <div class="meta">
-                            <span class="meta-left">${TYPES[p.type]}${p.featured ? '<span class="badge-featured"><i class="fas fa-star"></i> Featured</span>' : ''}</span>
-                            <span class="date">${fmtDate(p.date)}</span>
-                        </div>
-                        <h3><a class="card-link" href="project.html?id=${encodeURIComponent(p.id)}${fromParam}">${p.title}</a></h3>
-                        <p class="tagline">${p.tagline}</p>
-                        <div class="chips">${p.tech.map(t => `<span class="chip">${t}</span>`).join('')}</div>
-                        <div class="card-foot">
-                            <div class="links">${p.links.map(l => `<a href="${l.url}" target="_blank" rel="noopener noreferrer"><i class="${l.icon}"></i> ${l.label}</a>`).join('')}</div>
-                            <span class="card-cta" aria-hidden="true">${p.detail ? 'Case study' : 'Details'} <i class="fas fa-arrow-right"></i></span>
-                        </div>
-                    </div>
-                </article>`).join('');
-            reveal('.card');
+      education: [
+        {
+          period: '2021 – 2025',
+          degree: 'Bachelor of Computer Science · GPA 3.60 / 4.00',
+          institution: 'University of Lampung • Bandar Lampung, Indonesia',
+          thesisTitle: 'Thesis: Implementation of a CRNN with BiLSTM for Speech Emotion Recognition',
+          thesisPoints: [
+            "Built a CRNN (CNN + BiLSTM) model that classifies a speaker's emotion from audio spectral features.",
+            'Reached 68% accuracy on the CREMA-D dataset, 10 percentage points above the published CNN baseline.',
+            'Hardened the model against noise with pitch-shifting and time-stretching augmentation, then deployed it as an interactive Streamlit web app.'
+          ],
+          courses: ['Machine Learning', 'Artificial Intelligence']
         }
+      ],
 
-        document.getElementById('filters').innerHTML = Object.entries(TYPES).map(([key, label]) => {
-            const n = filterProjects(key).length;
-            return `<button type="button" class="filter" data-type="${key}">${label}<span class="count">${n}</span></button>`;
-        }).join('');
-        document.getElementById('filters').addEventListener('click', e => {
-            const btn = e.target.closest('.filter');
-            if (btn) showProjects(btn.dataset.type);
+      experience: [
+        {
+          role: 'Data Science Intern',
+          company: 'Telkom Indonesia • Jakarta, Indonesia',
+          period: 'Dec 2025 – Jun 2026',
+          status: 'COMPLETED',
+          achievements: [
+            'Modeled the BKPM enterprise registry end-to-end, authoring an ERD across 18 entities and writing SQL cleaning and ingestion pipelines that eliminated duplicate and inconsistent records blocking downstream analytics.',
+            'Engineered a RAG pipeline on Vertex AI (GCP) to automate first-line OSS BKPM licensing support, owning the ingestion, chunking, and retrieval layers over 50 scraped pages and FAQ records and lifting answer accuracy from 61% to 88% on a 50-question internal evaluation set.',
+            'Instrumented pipelines with Langfuse and published Looker Studio dashboards that turned raw evaluation traces into per-release quality metrics stakeholders could read without engineering support.',
+            'Benchmarked Gemini fine-tuning against AutoML baselines on Vertex AI for a binary customer-deposit classification case, then recommended the winning configuration on cost-versus-accuracy grounds.',
+            'Designed and executed an LLM-as-a-Judge evaluation framework for Sekretariat Negara, scoring outputs on 5 criteria across 60 test prompts to catch grounding and alignment failures before release.',
+            'Led PageIndex vectorless retrieval R&D on table-heavy RPJMD documents for the West Java Provincial Government, delivering a comparative report that informed the production framework decision, and prototyped Chain-of-Thought distillation experiments.'
+          ],
+          stack: ['SQL', 'Vertex AI (GCP)', 'RAG', 'Langfuse', 'Looker Studio', 'Gemini', 'AutoML', 'LLM-as-a-Judge']
+        },
+        {
+          role: 'Data Science Intern',
+          company: 'Badan Pusat Statistik RI (Statistics Indonesia) • Jakarta, Indonesia',
+          period: 'Jun 2024 – Aug 2024',
+          status: 'COMPLETED',
+          achievements: [
+            'Built reproducible Python (Pandas, NumPy) feature-engineering and dimensionality-reduction pipelines across 300,000 national socio-economic household records and 32 demographic variables.',
+            'Developed a K-Means segmentation model to automate social-aid targeting, resolving households into 3 actionable clusters by asset ownership and dependency ratio.',
+            'Validated cluster integrity against Silhouette, Calinski-Harabasz, and Davies-Bouldin scores, then translated the segments into a scalable targeting workflow recommended to program stakeholders.'
+          ],
+          stack: ['Python', 'Pandas', 'NumPy', 'Scikit-learn', 'K-Means Clustering']
+        },
+        {
+          role: 'Teaching Assistant',
+          company: 'University of Lampung • Artificial Intelligence, Declarative Programming, Computer Networks',
+          period: 'Aug 2023 – Jun 2024',
+          status: 'COMPLETED',
+          achievements: [
+            'Taught hands-on lab sessions to 100+ students across three semesters, converting machine learning, logic programming, and networking theory into runnable Python implementations.',
+            'Authored the Artificial Intelligence Python lab curriculum with custom datasets and reusable Scikit-learn and TensorFlow templates adopted as primary lab material by subsequent cohorts.',
+            'Ran intensive debugging clinics on student projects, mentoring cohorts end-to-end from data preprocessing to model evaluation and reaching a 100% course completion rate in Declarative Programming.'
+          ],
+          stack: ['Python', 'Scikit-learn', 'TensorFlow', 'Artificial Intelligence', 'Declarative Programming', 'Computer Networks']
+        }
+      ],
+
+      footerText: '© Muhammad Raditya Adhirajasa · Bandar Lampung, Indonesia (open to relocation)',
+
+      skills: [
+        {
+          id: 'languages',
+          title: 'Languages',
+          icon: 'code',
+          defaultOpen: true,
+          items: ['Python', 'SQL', 'TypeScript', 'Kotlin', 'PHP']
+        },
+        {
+          id: 'orchestration',
+          title: 'Orchestration & Processing',
+          icon: 'gears',
+          defaultOpen: true,
+          items: ['Apache Airflow', 'PySpark', 'Databricks (Jobs, Unity Catalog, SQL warehouse)', 'Delta Lake']
+        },
+        {
+          id: 'transformation',
+          title: 'Transformation & Modeling',
+          icon: 'branch',
+          defaultOpen: false,
+          items: ['dbt (incremental models, snapshots, tests)', 'Dimensional modeling', 'SCD Type 2', 'Medallion architecture', 'ERD design']
+        },
+        {
+          id: 'databases',
+          title: 'Databases & DevOps',
+          icon: 'database',
+          defaultOpen: false,
+          items: ['PostgreSQL', 'MySQL', 'Supabase', 'NoSQL', 'Docker', 'Docker Compose', 'Git', 'GitHub Actions', 'Vercel', 'DBeaver']
+        },
+        {
+          id: 'ml',
+          title: 'Machine Learning & Statistics',
+          icon: 'brain',
+          defaultOpen: false,
+          items: ['Scikit-learn', 'TensorFlow', 'PyTorch', 'Deep learning', 'LLM fine-tuning (QLoRA, PEFT)', 'OpenCV', 'Classification', 'Clustering']
+        },
+        {
+          id: 'analytics',
+          title: 'Analytics & Visualization',
+          icon: 'chart',
+          defaultOpen: false,
+          items: ['Power BI', 'Tableau', 'Looker Studio', 'Streamlit', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Google Sheets']
+        },
+        {
+          id: 'llm',
+          title: 'LLM Systems & Retrieval',
+          icon: 'network',
+          defaultOpen: false,
+          items: ['LangGraph', 'RAG', 'Qdrant vector database', 'Prompt engineering', 'Vertex AI RAG Engine', 'Langfuse tracing', 'LLM-as-a-judge evaluation', 'Google Cloud Platform', 'FastAPI']
+        },
+        {
+          id: 'webmobile',
+          title: 'Web & Mobile Development',
+          icon: 'laptop',
+          defaultOpen: false,
+          items: ['Vue 3', 'Tailwind CSS', 'Vite', 'Bootstrap', 'SCSS', 'CodeIgniter 4', 'Jetpack Compose', 'Android (Room, WorkManager)']
+        },
+        {
+          id: 'spoken',
+          title: 'Spoken Languages',
+          icon: 'globe',
+          defaultOpen: false,
+          items: ['Indonesian (native)', 'English (conversation)', 'Japanese (JLPT N3)']
+        }
+      ]
+    };
+
+    /* =========================================================================
+       STATE APLIKASI
+       ========================================================================= */
+    let sfxEnabled = true;
+    let reducedMotionOn = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let openExpIndex = 0;
+    const initialTypeParam = new URLSearchParams(location.search).get('type') || 'all';
+    let projectFilter = typeof TYPES !== 'undefined' && TYPES[initialTypeParam] ? initialTypeParam : 'all';
+    const openSkillIds = new Set(PORTFOLIO_DATA.skills.filter((s) => s.defaultOpen).map((s) => s.id));
+    let audioCtx = null;
+    let toastTimer = null;
+
+    const esc = (s) =>
+      String(s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+
+    const GITHUB_ICON_SVG = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 .5C5.648.5.5 5.648.5 12c0 5.084 3.292 9.395 7.86 10.916.575.106.785-.25.785-.555 0-.273-.01-1-.015-1.963-3.197.695-3.872-1.54-3.872-1.54-.523-1.328-1.277-1.681-1.277-1.681-1.044-.714.079-.7.079-.7 1.154.081 1.761 1.185 1.761 1.185 1.026 1.758 2.692 1.25 3.348.956.104-.743.402-1.25.731-1.538-2.552-.29-5.236-1.276-5.236-5.68 0-1.255.448-2.28 1.184-3.084-.119-.29-.513-1.46.112-3.042 0 0 .966-.309 3.164 1.178a11.02 11.02 0 0 1 2.88-.387c.977.004 1.962.132 2.881.387 2.196-1.487 3.16-1.178 3.16-1.178.627 1.582.233 2.752.114 3.042.737.804 1.182 1.829 1.182 3.084 0 4.415-2.688 5.387-5.249 5.672.413.356.781 1.057.781 2.131 0 1.539-.014 2.78-.014 3.158 0 .308.207.667.791.554C20.212 21.391 23.5 17.082 23.5 12 23.5 5.648 18.352.5 12 .5Z"/>
+      </svg>
+    `;
+
+    const EXTERNAL_ICON_SVG = `
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        <polyline points="15 3 21 3 21 9"/>
+        <line x1="10" y1="14" x2="21" y2="3"/>
+      </svg>
+    `;
+
+    const CV_ICON_SVG = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+        <polyline points="14 2 14 8 20 8"/>
+        <line x1="8" y1="13" x2="16" y2="13"/>
+        <line x1="8" y1="17" x2="13" y2="17"/>
+      </svg>
+    `;
+
+    const LINKEDIN_ICON_SVG = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+      </svg>
+    `;
+
+    /* =========================================================================
+       UTILITAS UI (SFX OPT-IN, TOAST, CLIPBOARD, KALENDER, AVATAR MOBILE)
+       ========================================================================= */
+    function playUiTone(type) {
+      if (!sfxEnabled) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'hover') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(760, now);
+          osc.frequency.exponentialRampToValueAtTime(1040, now + 0.035);
+          gain.gain.setValueAtTime(0.035, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+          osc.start(now);
+          osc.stop(now + 0.045);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(587.33, now);
+          osc.frequency.setValueAtTime(880, now + 0.045);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+          osc.start(now);
+          osc.stop(now + 0.13);
+        }
+      } catch (_) {}
+    }
+
+    function showToast(message) {
+      const toastEl = document.getElementById('p3Toast');
+      if (!toastEl) return;
+      toastEl.textContent = message;
+      toastEl.classList.add('is-show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove('is-show');
+      }, 2600);
+    }
+
+    function copyEmailToClipboard() {
+      playUiTone('select');
+      const email = PORTFOLIO_DATA.owner.email;
+      try {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = email;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(`✓ Email copied: ${email}`);
+      } catch (_) {
+        showToast(`Email: ${email}`);
+      }
+    }
+
+    function initCalendarHud() {
+      const now = new Date();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+      const dateEl = document.getElementById('calDate');
+      const dayEl = document.getElementById('calDay');
+      if (dateEl) dateEl.textContent = `${mm}/${dd}`;
+      if (dayEl) dayEl.textContent = days[now.getDay()];
+    }
+
+    function syncMobileAvatar(imgSrc) {
+      const mobileAvatarEl = document.getElementById('mobileAvatar');
+      if (!mobileAvatarEl) return;
+      if (imgSrc) {
+        const safeSrc = imgSrc.startsWith('blob:') ? imgSrc : encodeURI(imgSrc);
+        mobileAvatarEl.innerHTML = `<img src="${safeSrc}" alt="${esc(PORTFOLIO_DATA.owner.name)} photo" />`;
+      } else {
+        const svgEl = document.getElementById('ownerPhotoSvg');
+        if (svgEl) mobileAvatarEl.innerHTML = svgEl.outerHTML.replace('style="display:none;"', '');
+      }
+    }
+
+    /* =========================================================================
+       RENDER SECTION 01–05
+       ========================================================================= */
+    function renderHero() {
+      const o = PORTFOLIO_DATA.owner;
+      const brandTitleEl = document.getElementById('brandTitle');
+      const brandSubEl = document.getElementById('brandSub');
+      if (brandTitleEl) brandTitleEl.textContent = o.brand;
+      if (brandSubEl) brandSubEl.textContent = o.roleShort;
+      syncMobileAvatar(o.photo || null);
+
+      const heroMount = document.getElementById('heroProfileMount');
+      if (!heroMount) return;
+
+      heroMount.innerHTML = `
+        <div class="status-online reveal" style="--stagger:1">
+          <span class="online-dot" aria-hidden="true"></span>
+          <span>${esc(o.availability)}</span>
+        </div>
+        <h1 class="hero-name reveal" style="--stagger:2">${esc(o.name)}</h1>
+        <span class="hero-role-tag reveal" style="--stagger:3">${esc(o.role)}</span>
+        <p class="hero-summary reveal" style="--stagger:4">${esc(o.summary)}</p>
+        <div class="cta-row reveal" style="--stagger:5">
+          <a href="${esc(o.cvUrl)}" class="btn-primary">${CV_ICON_SVG}<span>View CV</span></a>
+          <a href="${esc(o.github)}" class="btn-secondary" target="_blank" rel="noopener noreferrer">${GITHUB_ICON_SVG}<span>GitHub</span></a>
+          <a href="${esc(o.linkedin)}" class="btn-secondary" target="_blank" rel="noopener noreferrer">${LINKEDIN_ICON_SVG}<span>LinkedIn</span></a>
+          <button type="button" class="btn-secondary" id="btnHeroCopyEmail">Copy Email</button>
+        </div>
+      `;
+
+      const copyBtn = document.getElementById('btnHeroCopyEmail');
+      if (copyBtn) copyBtn.addEventListener('click', copyEmailToClipboard);
+    }
+
+    function renderEducation() {
+      const mount = document.getElementById('educationMount');
+      if (!mount) return;
+      mount.innerHTML = PORTFOLIO_DATA.education
+        .map(
+          (e, i) => `
+        <article class="edu-card reveal" style="--stagger:${i}">
+          <div class="edu-top">
+            <span class="period-tag">${esc(e.period)}</span>
+          </div>
+          <h3 class="edu-degree">${esc(e.degree)}</h3>
+          <div class="edu-inst">${esc(e.institution)}</div>
+          ${e.thesisTitle ? `<p class="edu-thesis">${esc(e.thesisTitle)}</p>` : ''}
+          ${
+            e.thesisPoints && e.thesisPoints.length
+              ? `<ul class="edu-bullets">${e.thesisPoints.map((pt) => `<li>${esc(pt)}</li>`).join('')}</ul>`
+              : e.notes
+                ? `<p class="edu-desc">${esc(e.notes)}</p>`
+                : ''
+          }
+          <div class="chip-row">
+            ${e.courses.map((c) => `<span class="tag-chip subtle">${esc(c)}</span>`).join('')}
+          </div>
+        </article>`
+        )
+        .join('');
+    }
+
+    function renderExperience() {
+      const mount = document.getElementById('experienceMount');
+      if (!mount) return;
+      mount.innerHTML = PORTFOLIO_DATA.experience
+        .map((exp, i) => {
+          const isOpen = i === openExpIndex;
+          return `
+          <article class="quest-card ${isOpen ? 'is-open' : ''} reveal is-visible" style="--stagger:${i}">
+            <button type="button" class="quest-trigger" data-exp-idx="${i}" aria-expanded="${isOpen}">
+              <div>
+                <div class="quest-role">${esc(exp.role)}</div>
+                <div class="quest-meta">${esc(exp.company)} • ${esc(exp.period)}</div>
+              </div>
+              <div class="quest-right">
+                <span class="quest-status ${exp.status === 'COMPLETED' ? 'done' : ''}">${esc(exp.status)}</span>
+                <span class="quest-chevron" aria-hidden="true">▸</span>
+              </div>
+            </button>
+            <div class="quest-body">
+              <ul class="quest-bullets">
+                ${exp.achievements.map((a) => `<li>${esc(a)}</li>`).join('')}
+              </ul>
+              <div class="chip-row">
+                ${exp.stack.map((t) => `<span class="tag-chip">${esc(t)}</span>`).join('')}
+              </div>
+            </div>
+          </article>`;
+        })
+        .join('');
+
+      mount.querySelectorAll('[data-exp-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-exp-idx'));
+          openExpIndex = openExpIndex === idx ? -1 : idx;
+          playUiTone('select');
+          renderExperience();
         });
-        const initialType = new URLSearchParams(location.search).get('type') || 'all';
-        showProjects(initialType);
-        reveal('.section-title, .entry, .skills details, .hint, .filters');
+      });
+    }
 
-        // Mobile menu
-        const navLinks = document.querySelector('.nav-links');
-        document.querySelector('.hamburger').addEventListener('click', () => navLinks.classList.toggle('active'));
-        navLinks.addEventListener('click', () => navLinks.classList.remove('active'));
-    </script>
+    function getProjectLinkIcon(link) {
+      return link.icon && link.icon.includes('github') ? GITHUB_ICON_SVG : EXTERNAL_ICON_SVG;
+    }
+
+    function renderProjects() {
+      const filtersMount = document.getElementById('projectFilters');
+      const gridMount = document.getElementById('projectsGridMount');
+      if (!filtersMount || !gridMount || typeof PROJECTS === 'undefined') return;
+
+      const activeType = TYPES[projectFilter] ? projectFilter : 'all';
+      const filtered = filterProjects(activeType);
+      const fromParam = activeType !== 'all' ? `&from=${encodeURIComponent(activeType)}` : '';
+
+      filtersMount.innerHTML = Object.entries(TYPES)
+        .map(([key, label]) => {
+          const count = filterProjects(key).length;
+          return `
+          <button type="button" class="filter-pill ${activeType === key ? 'is-active' : ''}" data-filter="${key}">
+            ${esc(label)} (${count})
+          </button>`;
+        })
+        .join('');
+
+      gridMount.innerHTML = filtered
+        .map((p, i) => {
+          const thumbHtml = p.thumb
+            ? `<img src="${encodeURI(p.thumb)}" alt="${esc(p.title)} preview" loading="lazy"${p.contain ? ' class="contain"' : ''} />`
+            : '';
+
+          return `
+          <article class="project-card reveal is-visible" style="--stagger:${i % 3}">
+            <div class="proj-thumb">
+              ${p.featured ? '<span class="proj-corner-badge">FEATURED</span>' : ''}
+              <div class="proj-thumb-media">${thumbHtml}</div>
+            </div>
+            <div class="proj-body">
+              <div class="proj-meta-row">
+                <span class="proj-cat">${esc(TYPES[p.type] || p.type)}</span>
+                <span class="proj-date">${esc(fmtDate(p.date))}</span>
+              </div>
+              <h3 class="proj-title"><a class="proj-card-link" href="persona-project.html?id=${encodeURIComponent(p.id)}${fromParam}">${esc(p.title)}</a></h3>
+              <p class="proj-desc">${esc(p.tagline)}</p>
+              <div class="proj-stack">
+                ${p.tech.map((tech) => `<span class="proj-chip">${esc(tech)}</span>`).join('')}
+              </div>
+            </div>
+            <div class="proj-footer">
+              <div class="proj-links">
+                ${p.links
+                  .map(
+                    (l) => `
+                  <a href="${esc(l.url)}" class="proj-github-link" target="_blank" rel="noopener noreferrer">
+                    ${getProjectLinkIcon(l)}
+                    <span>${esc(l.label)}</span>
+                  </a>`
+                  )
+                  .join('')}
+              </div>
+              <span class="proj-case-btn" aria-hidden="true">
+                <span>${p.detail ? 'Case study' : 'Details'}</span>
+                <span>→</span>
+              </span>
+            </div>
+          </article>`;
+        })
+        .join('');
+
+      filtersMount.querySelectorAll('[data-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          projectFilter = btn.getAttribute('data-filter');
+          playUiTone('select');
+          renderProjects();
+        });
+      });
+
+      gridMount.querySelectorAll('.proj-github-link, .proj-card-link').forEach((link) => {
+        link.addEventListener('click', () => playUiTone('select'));
+      });
+    }
+
+    function getSkillIconSvg(type) {
+      const icons = {
+        code: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>',
+        gears: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="3"/><path d="M9 3v2m0 8v2M3 9h2m8 0h2M4.8 4.8l1.4 1.4m5.6 5.6 1.4 1.4M13.2 4.8l-1.4 1.4M6.2 11.8l-1.4 1.4"/><circle cx="17" cy="17" r="2.5"/><path d="M17 12.5v1.5m0 6v1.5M12.5 17H14m6 0h1.5"/></svg>',
+        branch: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="5" rx="1"/><rect x="16" y="4" width="5" height="5" rx="1"/><rect x="9.5" y="15" width="5" height="5" rx="1"/><path d="M5.5 9v2.5A1.5 1.5 0 0 0 7 13h10a1.5 1.5 0 0 0 1.5-1.5V9M12 13v2"/></svg>',
+        database: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>',
+        brain: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 4a3.5 3.5 0 0 0-3.4 2.7A3 3 0 0 0 4 9.5a3 3 0 0 0 1.2 2.4A3.2 3.2 0 0 0 5 14a3.5 3.5 0 0 0 3.5 3.5H11V4h-1.5Z"/><path d="M14.5 4a3.5 3.5 0 0 1 3.4 2.7A3 3 0 0 1 20 9.5a3 3 0 0 1-1.2 2.4A3.2 3.2 0 0 1 19 14a3.5 3.5 0 0 1-3.5 3.5H13V4h1.5Z"/></svg>',
+        chart: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v16h16"/><path d="M8 15v2m4-6v6m4-9v9"/></svg>',
+        network: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/><path d="M12 8v4m-6.5 4v-2.5A1.5 1.5 0 0 1 7 12h10a1.5 1.5 0 0 1 1.5 1.5V16M12 12v4"/></svg>',
+        laptop: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 20h20"/><path d="m10 8-2 2 2 2m4-4 2 2-2 2"/></svg>',
+        globe: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a13.5 13.5 0 0 1 0 18 13.5 13.5 0 0 1 0-18Z"/></svg>'
+      };
+      return icons[type] || icons.code;
+    }
+
+    function renderSkills() {
+      const mount = document.getElementById('skillsMount');
+      if (!mount) return;
+
+      mount.innerHTML = PORTFOLIO_DATA.skills
+        .map((cat, idx) => {
+          const isOpen = openSkillIds.has(cat.id);
+          return `
+          <article class="skill-dropdown ${isOpen ? 'is-open' : ''} reveal" style="--stagger:${idx % 4}" data-skill-card="${cat.id}">
+            <button type="button" class="skill-trigger" data-skill-toggle="${cat.id}" aria-expanded="${isOpen}">
+              <span class="skill-trigger-left">
+                <span class="skill-cat-icon">${getSkillIconSvg(cat.icon)}</span>
+                <span class="skill-cat-title">${esc(cat.title)}</span>
+              </span>
+              <span class="skill-chevron-btn" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </span>
+            </button>
+            <div class="skill-body-wrap">
+              <div class="skill-body-inner">
+                <div class="skill-chips">
+                  ${cat.items.map((tool) => `<span class="skill-chip">${esc(tool)}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+          </article>`;
+        })
+        .join('');
+
+      mount.querySelectorAll('[data-skill-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-skill-toggle');
+          const card = mount.querySelector(`[data-skill-card="${id}"]`);
+          const willOpen = !openSkillIds.has(id);
+
+          if (willOpen) {
+            openSkillIds.add(id);
+          } else {
+            openSkillIds.delete(id);
+          }
+
+          if (card) card.classList.toggle('is-open', willOpen);
+          btn.setAttribute('aria-expanded', String(willOpen));
+          playUiTone(willOpen ? 'select' : 'hover');
+        });
+      });
+    }
+
+    /* =========================================================================
+       SCROLL-REVEAL, SCROLL-SPY & FIXED HEADER STATE
+       ========================================================================= */
+    function initObservers() {
+      const revealEls = document.querySelectorAll('.reveal');
+      const sections = document.querySelectorAll('section.p3-section[id]');
+      const navLinks = document.querySelectorAll('[data-section]');
+
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+
+        const spyObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                navLinks.forEach((link) => {
+                  link.classList.toggle('is-active', link.getAttribute('data-section') === id);
+                });
+              }
+            });
+          },
+          { rootMargin: '-30% 0px -55% 0px', threshold: 0 }
+        );
+        sections.forEach((sec) => spyObserver.observe(sec));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+    }
+
+    function scrollToTop() {
+      playUiTone('select');
+      window.scrollTo({ top: 0, behavior: reducedMotionOn ? 'auto' : 'smooth' });
+    }
+
+    function bindGlobalControls() {
+      const hudHeader = document.getElementById('hudHeader');
+      const btnBackToTop = document.getElementById('btnBackToTop');
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          if (hudHeader) hudHeader.classList.toggle('is-scrolled', scrollTop > 16);
+          if (btnBackToTop) btnBackToTop.classList.toggle('is-visible', scrollTop > 420);
+        },
+        { passive: true }
+      );
+
+      if (btnBackToTop) btnBackToTop.addEventListener('click', scrollToTop);
+
+      const portraitFrame = document.getElementById('portraitFrame');
+      const portraitFlipBtn = document.getElementById('portraitFlipBtn');
+      const ownerPhotoImg = document.getElementById('ownerPhotoImg');
+      const ownerPhotoEcho = document.getElementById('ownerPhotoEcho');
+      const ownerPhotoSvg = document.getElementById('ownerPhotoSvg');
+
+      if (ownerPhotoImg) {
+        ownerPhotoImg.addEventListener('error', () => {
+          if (portraitFlipBtn) portraitFlipBtn.hidden = true;
+          if (ownerPhotoEcho) ownerPhotoEcho.hidden = true;
+          if (ownerPhotoSvg) ownerPhotoSvg.style.display = '';
+          syncMobileAvatar(null);
+        });
+      }
+
+      if (portraitFrame && portraitFlipBtn) {
+        let portraitPinned = false;
+        let portraitHovered = false;
+        let suppressHoverUntilLeave = false;
+
+        const syncPortraitFlip = () => {
+          const flipped = portraitPinned || (portraitHovered && !suppressHoverUntilLeave);
+          portraitFrame.classList.toggle('is-flipped', flipped);
+          portraitFlipBtn.setAttribute('aria-pressed', String(portraitPinned));
+          return flipped;
+        };
+
+        portraitFlipBtn.addEventListener('pointerenter', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          const wasFlipped = portraitFrame.classList.contains('is-flipped');
+          portraitHovered = true;
+          if (syncPortraitFlip() && !wasFlipped) playUiTone('hover');
+        });
+
+        portraitFlipBtn.addEventListener('pointerleave', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          portraitHovered = false;
+          suppressHoverUntilLeave = false;
+          syncPortraitFlip();
+        });
+
+        portraitFlipBtn.addEventListener('click', () => {
+          if (portraitPinned) {
+            portraitPinned = false;
+            suppressHoverUntilLeave = portraitHovered;
+          } else {
+            portraitPinned = true;
+            suppressHoverUntilLeave = false;
+          }
+          syncPortraitFlip();
+          playUiTone('select');
+        });
+      }
+
+      const btnSfx = document.getElementById('btnSfx');
+      if (btnSfx) {
+        btnSfx.addEventListener('click', () => {
+          sfxEnabled = !sfxEnabled;
+          btnSfx.setAttribute('aria-pressed', String(sfxEnabled));
+          if (sfxEnabled) playUiTone('select');
+          showToast(sfxEnabled ? 'UI SFX: ON' : 'UI SFX: Muted');
+        });
+      }
+
+      const ownerPhotoAlt = document.getElementById('ownerPhotoAlt');
+      if (typeof initPersonaShared === 'function') {
+        initPersonaShared({
+          onSfx: playUiTone,
+          onDarkHourChange: (active, fromUser) => {
+            if (ownerPhotoAlt) ownerPhotoAlt.src = active ? 'media/new5.png' : 'media/new4.png';
+            if (fromUser) showToast(active ? 'Dark Hour Mode: ON' : 'Dark Hour Mode: OFF');
+          },
+          onBgmToggle: (playing, hasError) => {
+            if (hasError) showToast('BGM: Unable to play audio');
+            else showToast(playing ? 'BGM: ON — Color Your Night' : 'BGM: OFF');
+          }
+        });
+      }
+
+      const btnMotion = document.getElementById('btnMotion');
+      function applyReducedMotion(enabled) {
+        reducedMotionOn = enabled;
+        document.body.classList.toggle('reduced-motion', reducedMotionOn);
+        if (btnMotion) btnMotion.setAttribute('aria-pressed', String(!reducedMotionOn));
+      }
+      applyReducedMotion(reducedMotionOn);
+
+      if (btnMotion) {
+        btnMotion.addEventListener('click', () => {
+          applyReducedMotion(!reducedMotionOn);
+          playUiTone('select');
+          showToast(reducedMotionOn ? 'Motion: Reduced' : 'Motion: Full');
+        });
+      }
+
+      const footerTextEl = document.getElementById('footerMinimalText');
+      if (footerTextEl && PORTFOLIO_DATA.footerText) {
+        footerTextEl.textContent = PORTFOLIO_DATA.footerText;
+      }
+    }
+
+    /* =========================================================================
+       BOOT APLIKASI
+       ========================================================================= */
+    function bootApp() {
+      initCalendarHud();
+      bindGlobalControls();
+      renderHero();
+      renderEducation();
+      renderExperience();
+      renderSkills();
+      renderProjects();
+      initObservers();
+    }
+
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', bootApp);
+    } else {
+      bootApp();
+    }
+  </script>
 </body>
 </html>
