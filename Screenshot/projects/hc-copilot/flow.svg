@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" font-family="Inter, -apple-system, Segoe UI, Roboto, sans-serif">
+  <rect width="800" height="340" fill="#f8fafc"/>
+  <text x="36" y="38" font-size="17" font-weight="700" fill="#0f172a">Dual-Portal Recruitment &amp; Automated CV Screening Flow</text>
+  <text x="36" y="58" font-size="12" fill="#475569">Applicant submissions stay isolated via Supabase RLS while HR runs fail-safe AI or rule-based technical screening</text>
+
+  <g text-anchor="middle">
+    <!-- Step 1 -->
+    <rect x="36" y="94" width="160" height="114" rx="12" fill="#ffffff" stroke="#c7d7fe" stroke-width="2"/>
+    <circle cx="116" cy="124" r="14" fill="#eff4ff"/>
+    <text x="116" y="129" font-size="12" font-weight="700" fill="#1d4ed8">1</text>
+    <text x="116" y="156" font-size="12" font-weight="700" fill="#0f172a">Applicant Portal</text>
+    <text x="116" y="175" font-size="10.5" fill="#475569">Browse open roles &amp;</text>
+    <text x="116" y="190" font-size="10.5" fill="#475569">upload PDF / TXT CV</text>
+
+    <path d="M196,151 L218,151" stroke="#94a3b8" stroke-width="2.2"/>
+    <path d="M213,145 L220,151 L213,157" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Step 2 -->
+    <rect x="222" y="94" width="160" height="114" rx="12" fill="#ecfdf5" stroke="#14b8a6" stroke-width="2"/>
+    <circle cx="302" cy="124" r="14" fill="#14b8a6"/>
+    <path d="M296,124 L300,128 L309,119" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="302" y="156" font-size="12" font-weight="700" fill="#0f766e">Private Storage &amp; RLS</text>
+    <text x="302" y="175" font-size="10.5" fill="#0f766e">Private cvs bucket &amp;</text>
+    <text x="302" y="190" font-size="10.5" fill="#0f766e">1 application per role</text>
+
+    <path d="M382,151 L404,151" stroke="#94a3b8" stroke-width="2.2"/>
+    <path d="M399,145 L406,151 L399,157" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Step 3 -->
+    <rect x="408" y="94" width="160" height="114" rx="12" fill="#1d4ed8"/>
+    <circle cx="488" cy="124" r="14" fill="#ffffff" opacity="0.2"/>
+    <text x="488" y="129" font-size="12" font-weight="700" fill="#ffffff">3</text>
+    <text x="488" y="156" font-size="12" font-weight="700" fill="#ffffff">Screening Engine</text>
+    <text x="488" y="175" font-size="10.5" fill="#dbeafe">unpdf text extract +</text>
+    <text x="488" y="190" font-size="10.5" fill="#dbeafe">AI or fallback scorer</text>
+
+    <path d="M568,151 L590,151" stroke="#94a3b8" stroke-width="2.2"/>
+    <path d="M585,145 L592,151 L585,157" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"/>
+
+    <!-- Step 4 -->
+    <rect x="594" y="94" width="170" height="114" rx="12" fill="#1e3a8a"/>
+    <circle cx="679" cy="124" r="14" fill="#f59e0b"/>
+    <text x="679" y="129" font-size="12" font-weight="700" fill="#ffffff">4</text>
+    <text x="679" y="156" font-size="12" font-weight="700" fill="#ffffff">HR Workspace</text>
+    <text x="679" y="175" font-size="10.5" fill="#dbeafe">0&#8211;100 Technical Score,</text>
+    <text x="679" y="190" font-size="10.5" fill="#dbeafe">skills &amp; hiring verdict</text>
+  </g>
+
+  <!-- Screening outcomes & role isolation bar -->
+  <rect x="36" y="234" width="728" height="76" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="56" y="259" font-size="12" font-weight="700" fill="#0f172a">HR Screening Outcomes</text>
+  <text x="744" y="259" font-size="10.5" fill="#64748b" text-anchor="end">Internal scores &amp; verdicts stay hidden from applicants across UI, API &amp; RLS</text>
+  <g font-size="11" font-weight="600" text-anchor="middle">
+    <rect x="56" y="272" width="108" height="24" rx="12" fill="#eff4ff" stroke="#c7d7fe"/>
+    <text x="110" y="288" fill="#1e3a8a">Pending</text>
+    <text x="182" y="288" fill="#94a3b8">&#8594;</text>
+    <rect x="200" y="272" width="144" height="24" rx="12" fill="#fef3c7" stroke="#fcd34d"/>
+    <text x="272" y="288" fill="#92400e">AI / Fallback Engine</text>
+    <text x="362" y="288" fill="#94a3b8">&#8594;</text>
+    <rect x="380" y="272" width="112" height="24" rx="12" fill="#ccfbf1" stroke="#5eead4"/>
+    <text x="436" y="288" fill="#0f766e">Strong Hire</text>
+    <rect x="506" y="272" width="108" height="24" rx="12" fill="#dbeafe" stroke="#93c5fd"/>
+    <text x="560" y="288" fill="#1d4ed8">Hire</text>
+    <rect x="628" y="272" width="116" height="24" rx="12" fill="#fee2e2" stroke="#fca5a5"/>
+    <text x="686" y="288" fill="#b91c1c">No Go</text>
+  </g>
+</svg>

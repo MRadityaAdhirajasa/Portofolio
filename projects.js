@@ -22,6 +22,92 @@ const TYPE_ICON = {
 // type: 'data' | 'aiml' | 'webapp'. date: 'YYYY-MM' (used for sorting, newest first).
 const PROJECTS = [
     {
+        id: 'hc-copilot',
+        title: 'HC Copilot — Recruitment & CV Screening Portal',
+        date: '2026-12',
+        type: 'webapp',
+        featured: false,
+        thumb: SS + 'HC Copilot.png',
+        tech: ['Vue 3', 'TypeScript', 'Supabase', 'Vercel', 'AI / LLM API'],
+        tagline: 'Multi-role recruitment portal with automated AI CV screening, rule-based fallback, and RLS privacy.',
+        summary: 'A role-based recruitment and automated technical CV screening portal built for PT Nusantara Tech Digital, uniting self-service applicant submissions with an HR evaluation workspace and 1-click demo access.',
+        links: [ext('Live Demo', 'https://hc-copilot-six.vercel.app'), gh('HC_Copilot')],
+        detail: {
+            heroCaption: 'HR Recruitment Dashboard: tracking active engineering roles, applicant totals, pending reviews, and AI technical screening verdicts per position.',
+            goal: 'Early-stage technical hiring slows down when HR reviews PDF resumes manually across spreadsheets and shared folders without a consistent rubric or strict privacy boundaries. HC Copilot unifies job postings, candidate submissions, and objective technical CV screening in one role-isolated web portal.',
+            achievements: [
+                {
+                    title: 'Automated 0–100 technical CV screening',
+                    desc: 'Extracts text directly from uploaded PDF and TXT resumes via serverless-native unpdf to score candidates (0–100), list matched and missing skills, summarize reasoning, and assign Strong Hire, Hire, or No Go verdicts.'
+                },
+                {
+                    title: 'Fail-safe AI + deterministic fallback engine',
+                    desc: 'Supports OpenAI-compatible AI APIs and Google Gemini out of the box, falling back automatically to a deterministic rule-based scorer so single or batch screening never blocks during API downtime.'
+                },
+                {
+                    title: 'Strict applicant privacy across every layer',
+                    desc: 'Enforces one application per role at the database level while keeping internal HR scores, reasoning, and verdicts hidden from applicants across the UI, API, and Supabase Row Level Security policies.'
+                },
+                {
+                    title: 'Multi-role workspace with 1-click demo access',
+                    desc: 'Provides separate portals for HR (job management, role/status filters, batch screening, original PDF downloads) and Applicants (role catalog, CV upload/download, neutral review status), plus a fast-login DEMO panel.'
+                }
+            ],
+            gallery: [
+                {
+                    src: SS + 'projects/hc-copilot/candidate-screening.png',
+                    title: 'Candidate Screening Detail Drawer',
+                    caption: 'Inspecting an applicant\'s 0–100 Technical Score, active AI screening engine, matched/missing skills, reasoning summary, and direct PDF CV download.'
+                },
+                {
+                    src: SS + 'projects/hc-copilot/flow.svg',
+                    title: 'Dual-Portal Recruitment & Screening Flow',
+                    caption: 'How candidate CVs flow from the applicant portal through private Supabase Storage and RLS isolation into fail-safe AI screening and HR verdicts.'
+                }
+            ],
+            pipeline: [
+                {
+                    stage: '01',
+                    title: 'Apply — Self-Service Applicant Portal',
+                    desc: 'Applicants browse open roles, upload PDF or TXT resumes (capped at one application per role), re-download their submitted CVs anytime, and view a neutral under-review status.'
+                },
+                {
+                    stage: '02',
+                    title: 'Secure — Private Supabase Storage & RLS',
+                    desc: 'Uploaded resumes are stored in a private cvs bucket while PostgreSQL Row Level Security and dedicated RPCs isolate internal HR screening fields from applicant sessions.'
+                },
+                {
+                    stage: '03',
+                    title: 'Screen — Serverless PDF Extraction & AI Scoring',
+                    desc: 'Vercel Serverless Functions (/api/screen and /api/screen-batch) extract CV text with unpdf and evaluate fit against required/preferred skills via OpenAI-compatible AI, Gemini, or automatic rule-based fallback.'
+                },
+                {
+                    stage: '04',
+                    title: 'Decide — HR Recruitment Workspace',
+                    desc: 'HR manages open/closed postings, filters candidates by role or verdict tier, drills into matched/missing skills and reasoning, re-runs screening, and downloads original PDFs.'
+                }
+            ],
+            techRoles: [
+                {
+                    name: 'Vue 3, TypeScript & Tailwind CSS',
+                    role: 'Powers the multi-role HR dashboard, job catalog, candidate detail drawer, CV uploader, and 1-click DEMO login panel.'
+                },
+                {
+                    name: 'Vercel Serverless Functions & unpdf',
+                    role: 'Runs the /api/health, /api/screen, and /api/screen-batch endpoints alongside serverless-safe PDF and TXT text extraction.'
+                },
+                {
+                    name: 'Supabase (PostgreSQL, Auth & Storage)',
+                    role: 'Handles authentication, private CV file storage, unique-application constraints, and Row Level Security hiding HR evaluations from applicants.'
+                },
+                {
+                    name: 'AI / LLM API & Fallback Engine',
+                    role: 'Scores technical fit using OpenAI-compatible models or Google Gemini (@google/genai) with automatic fallback to a deterministic rule-based scorer.'
+                }
+            ]
+        }
+    },
+    {
         id: 'job-scan',
         title: 'Job Scan & Application Tracker',
         date: '2026-12',
